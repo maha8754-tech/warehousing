@@ -119,6 +119,21 @@ namespace Backend_Feature_api.Migrations
                     b.ToTable("movements");
                 });
 
+            modelBuilder.Entity("Backend_Feature_api.src.Model.Portfolio", b =>
+                {
+                    b.Property<string>("AppUserID")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AppUserID", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Portfolios");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -148,13 +163,13 @@ namespace Backend_Feature_api.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "937ae7b3-defd-4959-b045-ed13ca57637a",
+                            Id = "8ec884c4-d5d8-4580-9c58-7661ce5827ce",
                             Name = "admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "b3b4c669-eaa4-432e-9449-dfcf24b53e3a",
+                            Id = "e17fbfb1-7789-484d-9d98-215b961b48ef",
                             Name = "user",
                             NormalizedName = "USER"
                         });
@@ -308,6 +323,25 @@ namespace Backend_Feature_api.Migrations
                     b.ToTable("product");
                 });
 
+            modelBuilder.Entity("Backend_Feature_api.src.Model.Portfolio", b =>
+                {
+                    b.HasOne("Backend_Feature_api.src.Model.AppUser", "AppUser")
+                        .WithMany("Portfolios")
+                        .HasForeignKey("AppUserID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("warehouse.Models.Product", "Product")
+                        .WithMany("Portfolios")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -357,6 +391,16 @@ namespace Backend_Feature_api.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Backend_Feature_api.src.Model.AppUser", b =>
+                {
+                    b.Navigation("Portfolios");
+                });
+
+            modelBuilder.Entity("warehouse.Models.Product", b =>
+                {
+                    b.Navigation("Portfolios");
                 });
 #pragma warning restore 612, 618
         }
