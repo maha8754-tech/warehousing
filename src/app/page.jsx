@@ -7,6 +7,19 @@ import Stock from "./Stock/page";
 import Movements from "./Movements/page";
 import Header from "@/components/Header";
 import Dashboard from "./Dashboard/page";
+import UserGuide from "./UserGuide/page";
+
+// import { flushSync } from "react-dom";
+// import Link from "next/link";
+// import localFont from "next/font/local";
+// import en from "../content/en";
+// import fa from "../content/fa";
+// import { GUIDE_CONFIG, TABS } from "../guide.config";
+// import styles from "../user-guide.module.css";
+// import Icon from './Icon';
+// import PrintDocument from "./PrintDocument";
+// import { buildIndex, search } from "./search";
+// import { DataTable, Faq, HowTo, Overview, Tour, Verify } from "./Views";
 
 export default function Home() {
     const [activePage , setActivePage] = useState("Dashboard")
@@ -37,6 +50,9 @@ export default function Home() {
         )}
         {activePage === "Movements" && (
           <Movements/>
+        )}
+        {activePage === "UserGuide" && (
+          <UserGuide/>
         )}
       </main>
     </div>

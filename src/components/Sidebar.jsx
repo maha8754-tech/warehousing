@@ -64,6 +64,18 @@ export default function Sidebar( {activePage , setActivePage}) {
                         </ul>
                     </div>
                     
+                    {/* ============== UserGuide =============== */}
+                    <div className="grid grid-cols-[1%_99%]">
+                        <div className={activePage === "UserGuide" ? "bg-blue-600 w-2 rounded-r-4xl" : "hidden"}></div>
+                        <ul className="ml-5">
+                            <li onClick={() => setActivePage("UserGuide")} className={activePage === "UserGuide" ? "flex gap-5 items-center-safe bg-blue-400/32 text-blue-800 p-2 rounded-xl" : "flex gap-5 text-black cursor-pointer p-2 hover:bg-black/20 rounded-xl w-60"}>
+                                <div className={activePage === "UserGuide" ? "bg-blue-500 text-blue-800 p-1 rounded-md" : ""}>
+                                    <ArrowLeftRight/>
+                                </div>
+                                UserGuide
+                            </li>
+                        </ul>
+                    </div>
                 </main>
             </LiquidGlass>
                 <footer className="flex -mt-10 z-10 ml-5">
