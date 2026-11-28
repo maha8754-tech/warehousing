@@ -163,7 +163,7 @@ export default function Movements() {
                     <thead className="grid h-8 rounded-t-2xl text-gray-500 top-0 bg-blue-100 border-b-2 border-gray-300">
                         {/* flex gap-x-21 */}
                         {/* [8%_14%_10%_14%_12%_25%] */}
-                        <tr className="grid grid-cols-6 gap-6 border-b border-gray-800 w-240">
+                        <tr className="flex gap-x-21 border-b border-gray-800 w-240">
                             <th className=" text-gray-500">#</th>
                             <th className="text-gray-500">Data & Time</th>
                             <th className="text-gray-500">Type</th>
