@@ -14,7 +14,7 @@ const CRITICAL_RATIO = 0.75;
 const baseQuery = process.env.NEXT_PUBLIC_API_URL;
 export default function LowStockAlerts({ viewAllHref = `${baseQuery}/api/Products?Status=Low%20Stock` }) {
   const [products, setProducts] = useState([])
-
+  const baseQueryLow = process.env.NEXT_PUBLIC_API_URL;
   const loadGetProducts = async () => {
       try {
           const baseUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -42,13 +42,13 @@ export default function LowStockAlerts({ viewAllHref = `${baseQuery}/api/Product
     <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
       <header className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
         <h2 className="text-sm font-semibold text-slate-900">Low Stock Alerts</h2>
-        <Link href={viewAllHref} className="text-xs font-medium text-blue-600 hover:underline">
+        <Link href={(`${baseQueryLow}/api/Products?Status=Low%20Stock`)} className="text-xs font-medium text-blue-600 hover:underline">
           View All
         </Link>
       </header>
 
       {products.length === 0 ? (
-        <p className="p-6 text-center text-sm text-slate-500 text-black">No low stock products.</p>
+        <p className="p-6 text-center text-sm text-black">No low stock products.</p>
       ) : (
         <div className="overflow-x-auto px-3 py-2">
           <table className="w-full text-left text-xs">

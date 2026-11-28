@@ -12,6 +12,10 @@ export default function Products() {
     const [editId, setEditId] = useState(null)
     const [editPopup, setEditPopup] = useState(false)
     const [loading, setLoading] = useState(false)
+    const [query , setQuery] = useState("")
+    const [result , setResult] = useState({ term:"" , products:[], error:false})
+    const term = query.trim()
+    const isLoading = term !== "" & result.term !== term
     const [error, setError] = useState("")
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
     const loadGetProducts = async () => {
@@ -194,7 +198,7 @@ export default function Products() {
                                     <div className="flex flex-col gap-2">
                                         <div className="flex">
                                             <Bell size={17} className="text-blue-500" />
-                                            <label htmlFor="quantity" className="text-sm text-black">Stock</label>
+                                            <label htmlFor="quantity" className="text-sm text-black">Quantity</label>
                                         </div>
                                         <input
                                             type="number"
@@ -254,7 +258,14 @@ export default function Products() {
                 {/* search */}
                 <div className="flex ml-1.5">
                     <Search size={20} className="absolute ml-2 top-44 text-gray-400" />
-                    <input type="search" name="search" placeholder="Search by name , code or category..." className="placeholder:text-gray-400 bg-[#F2F6FA] w-full h-10 pl-10 rounded-xl border border-gray-200  outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
+                    <input 
+                        type="search" 
+                        name="search" 
+                        value={query} 
+                        onChange={(event) => setQuery(event.target.value)} 
+                        placeholder="Search by name , code or category..." 
+                        aria-label="Search products"
+                        className="placeholder:text-gray-400 bg-[#F2F6FA] w-full h-10 pl-10 rounded-xl border border-gray-200  outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
                 </div>
                 {/* filter */}
                 <div className="grid grid-cols-2 place-content-center ml-4 place-items-center">
@@ -410,7 +421,6 @@ export default function Products() {
                                                                             type="number"
                                                                             name="price"
                                                                             required
-                                                                            autoComplete="price"
                                                                             placeholder="2,000,000"
                                                                             value={form.price}
                                                                             onChange={handleChange}

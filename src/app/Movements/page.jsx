@@ -159,15 +159,16 @@ export default function Movements() {
             </div>
             {/* row 3 */}
             <div className="">
-                <table className="grid  w-265">
+                <table className="grid m-auto w-240">
                     <thead className="grid h-8 rounded-t-2xl text-gray-500 top-0 bg-blue-100 border-b-2 border-gray-300">
-                        <tr className="flex gap-x-21 items-center border-b border-gray-800 w-240">
-                            <th className="pl-5 text-gray-500">#</th>
+                        {/* flex gap-x-21 */}
+                        <tr className="grid grid-cols-[8%_14%_10%_14%_12%_25%] gap-6 border-b border-gray-800 w-240">
+                            <th className=" text-gray-500">#</th>
                             <th className="text-gray-500">Data & Time</th>
                             <th className="text-gray-500">Type</th>
                             <th className="text-gray-500">Product</th>
-                            <th className="text-gray-500">Quantity</th>
-                            <th className="text-gray-500">Warehouse</th>
+                            <th className="text-gray-500 pl-20">Quantity</th>
+                            <th className="text-gray-500 pl-30">Warehouse</th>
                             {/* <th className="text-gray-500">User</th>
                                 <th className="text-gray-500">Notes</th> */}
                         </tr>
@@ -175,11 +176,15 @@ export default function Movements() {
 
                     <tbody className="grid gap-y-1 bg-white rounded-b-xl">
                         {/* Record #1 */}
-                        <tr className="grid grid-cols-[8%_12%_4%_15%_12%_30%] border-b border-gray-800 mt-1 gap-7">
-                            <td className="pl-5 text-black">10</td>
+                        <tr className="grid grid-cols-[9%_14%_6%_20%_10%_15%]  border-b border-gray-800 mt-1 gap-9">
+                            <td className="pl-7 text-black">10</td>
                             <td className="text-black">2026-12-13 10:24</td>
-                            <td className="text-black">ghj</td>
-                            <td className="text-black">ghj</td>
+                            <td className="">
+                                <div className="flex bg-green-200/60 rounded-2xl py-1 px-2 w-12 justify-center">
+                                    <span className="text-green-700 font-bold text-sm">- out</span>
+                                </div>
+                            </td>
+                            <td className="ml-5 text-black">fdyhfggugugugyugyig</td>
                             <td className="text-black">ghj</td>
                             <td className="text-black">East Warehouse</td>
                         </tr>
