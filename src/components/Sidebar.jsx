@@ -1,7 +1,7 @@
 "use client"
 import { LiquidGlass } from "@vepando/liquid-glass-react";
 import "@vepando/liquid-glass-react/style.css"
-import { ArrowLeftRight, Box, Boxes, BoxSelect, DoorClosed, DoorOpen, DoorStairwell, Home, LayoutDashboard, LogOut, ScissorsSquareDashedBottom, Tag, TagPlus } from "lucide-react";
+import { ArrowLeftRight, Box, Boxes, BoxSelect, DoorClosed, DoorOpen, DoorStairwell, Home, LayoutDashboard, LogOut, ScissorsSquareDashedBottom, ShieldQuestionMark, Tag, TagPlus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -16,10 +16,11 @@ export default function Sidebar( {activePage , setActivePage}) {
                 </header>
                 <main className="grid gap-5">
                     {/* ========== Dashboard ================ */}
-                    <div className="grid grid-cols-[1%_99%]">
+                    <div className="grid grid-cols-[1%_99%] disabled:cursor-not-allowed">
                         <div className={activePage === "Dashboard" ? "bg-blue-600 w-2 rounded-r-4xl" : "hidden"}></div>
                         <ul className="ml-5">
-                            <li onClick={() => setActivePage("Dashboard")} className={activePage === "Dashboard" ? "flex gap-5 items-center-safe bg-blue-400/32 text-blue-800 p-2 rounded-xl" : "flex gap-5 text-black cursor-pointer p-2 hover:bg-black/20 rounded-xl w-60"}>
+                            {/* onClick={() => setActivePage("Dashboard")} */}
+                            <li  className={activePage === "Dashboard" ? "flex gap-5 items-center-safe bg-blue-400/32 text-blue-800 p-2 rounded-xl" : "flex gap-5 text-gray-600 cursor-not-allowed p-2 disabled:hover:bg-black/20 rounded-xl w-60"}>
                                 <div className={activePage === "Dashboard" ? "bg-blue-500 text-blue-800 p-1 rounded-md" : ""}>
                                     <LayoutDashboard/>
                                 </div>
@@ -70,7 +71,7 @@ export default function Sidebar( {activePage , setActivePage}) {
                         <ul className="ml-5">
                             <li onClick={() => setActivePage("UserGuide")} className={activePage === "UserGuide" ? "flex gap-5 items-center-safe bg-blue-400/32 text-blue-800 p-2 rounded-xl" : "flex gap-5 text-black cursor-pointer p-2 hover:bg-black/20 rounded-xl w-60"}>
                                 <div className={activePage === "UserGuide" ? "bg-blue-500 text-blue-800 p-1 rounded-md" : ""}>
-                                    <ArrowLeftRight/>
+                                    <ShieldQuestionMark/>
                                 </div>
                                 UserGuide
                             </li>

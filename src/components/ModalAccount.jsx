@@ -9,7 +9,7 @@ export default function Modal({modalOpen}) {
         <>
             {modalOpen &&(
                 <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/50">
-                    <div className="flex flex-col bg-blue-200/70 w-180 h-100 rounded-2xl">
+                    <div className="grid grid-cols-1 bg-blue-200/70 w-180 h-100 rounded-2xl">
                         {/* <header></header> */}
                         <main className="">
                             {tabModal === "profile" && (

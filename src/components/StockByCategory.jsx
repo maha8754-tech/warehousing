@@ -1,4 +1,5 @@
 import { Box, Package, Printer, Warehouse } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const CATEGORIES = [
   { id: "electronics", name: "Electronics", quantity: 15420, icon: Box, iconClass: "bg-blue-50 text-blue-600", barClass: "bg-blue-500" },
@@ -9,32 +10,61 @@ const CATEGORIES = [
 ];
 
 export default function StockByCategory({ categories = CATEGORIES }) {
-  const total = categories.reduce((sum, { quantity }) => sum + quantity, 0);
+  const [category, setCategory] = useState([])
+  // const [editId , setEditId] = useState(null)
+  // const [editPopup , setEditPopup] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
+  // const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+  const loadGetCategory = async () => {
+      try {
+          const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+
+          const response = await fetch(
+              `${baseUrl}/api/Category`)
+          if (!response.ok) {
+              throw new Error("Error Get category")
+          }
+
+          const data = await response.json();
+          setCategory(data);
+      } catch (err) {
+          setError(err.message)
+      } finally {
+          setLoading(false)
+      }
+  }
+  useEffect(() => {
+      //eslint-disble-next-line react-hooks/set-state-in-effect
+      loadGetCategory();
+  }, []);
+      
+  // const total = stock.reduce((sum, {stock}) => sum + quantity, 0);
 
   return (
     <section>
       <h2 className="mb-3 text-sm font-semibold text-slate-900">Stock by Category</h2>
 
-      {categories.length === 0 ? (
+      {category.length === 0 ? (
         <p className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
           No category data yet.
         </p>
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map(({ id, name, quantity, icon: Icon, iconClass, barClass }) => {
-            const percentage = total > 0 ? Math.round((quantity / total) * 100) : 0;
+          {category.map((u) => {
+            const percentage = u.CategoryTotal > 0 ? Math.round((u.quantityTotal / u.CategoryTotal) * 100) : 0;
 
             return (
-              <li key={id} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+              <li key={u.categoryId} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                 <div className="flex items-start gap-3">
-                  <span className={`grid size-9 shrink-0 place-items-center rounded-full ${iconClass}`}>
-                    <Icon aria-hidden="true" className="size-4.5" />
+                  <span className={`grid size-9 shrink-0 place-items-center rounded-full ${categories.iconClass}`}>
+                    {categories.icon}
                   </span>
 
                   <div className="min-w-0">
-                    <h3 className="truncate text-xs text-slate-600">{name}</h3>
+                    <h3 className="truncate text-xs text-slate-600">{u.nameCategory}</h3>
                     <p className="mt-1 text-sm font-semibold tabular-nums text-slate-900">
-                      {quantity.toLocaleString("en-US")}
+                      {u.quantityTotal.toLocaleString("en-US")}
                     </p>
                     <p className="mt-0.5 text-xs tabular-nums text-slate-500">{percentage}%</p>
                   </div>
@@ -42,13 +72,13 @@ export default function StockByCategory({ categories = CATEGORIES }) {
 
                 <div
                   role="progressbar"
-                  aria-label={`${name} share of stock`}
+                  aria-label={`${u.nameCategory} share of stock`}
                   aria-valuenow={percentage}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   className="mt-3 h-1 overflow-hidden rounded-full bg-slate-100"
                 >
-                  <div className={`h-full rounded-full ${barClass}`} style={{ width: `${percentage}%` }} />
+                  <div className={`h-full rounded-full ${categories.barClass}`} style={{ width: `${percentage}%` }} />
                 </div>
               </li>
             );

@@ -6,15 +6,15 @@ import { useState, useEffect } from "react"
 
 export default function Movements() {
 
-    const [openAction, setOpenAction] = useState(null);
-    const [addProduct, setAddProduct] = useState(false);
+    // const [openAction, setOpenAction] = useState(null);
+    // const [addProduct, setAddProduct] = useState(false);
     // const [form , setForm] = useState({productName:"", category:"", stock:"", price:"",})
     const [Movements, setMovements] = useState([])
     // const [editId , setEditId] = useState(null)
     // const [editPopup , setEditPopup] = useState(false)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+    // const baseUrl = process.env.NEXT_PUBLIC_API_URL;
     const loadGetMovements = async () => {
         try {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;

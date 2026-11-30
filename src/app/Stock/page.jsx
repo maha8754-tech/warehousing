@@ -5,10 +5,41 @@ import LowStockAlerts from "@/components/LowStockAlerts";
 import StockByCategory from "@/components/StockByCategory";
 import StockByWarehouse from "@/components/StockByWarehouse";
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUp10, ArrowUpFromDot, Bold, Check, CircleArrowRight, FileWarning, Info, MailPen, MapPin, MapPinHouse, MapPinned, MapPinOff, MapPinPen, MapPinPlus, MapPinPlusInside, Package, Package2, SignalHigh, SignalLow, SignalMedium, Sunrise, Sunset, TriangleAlert, Warehouse } from "lucide-react"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Stock() {
-    const [stocks, setStocks] = useState([])
+    // const [openAction, setOpenAction] = useState(null);
+        // const [addProduct, setAddProduct] = useState(false);
+        // const [form , setForm] = useState({productName:"", category:"", stock:"", price:"",})
+       const [stock, setStock] = useState([])
+        // const [editId , setEditId] = useState(null)
+        // const [editPopup , setEditPopup] = useState(false)
+        const [loading, setLoading] = useState(true)
+        const [error, setError] = useState("")
+        // const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+        const loadGetStock = async () => {
+            try {
+                const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+    
+                const response = await fetch(
+                    `${baseUrl}/api/Stock`)
+                if (!response.ok) {
+                    throw new Error("Error Get Stock")
+                }
+    
+                const data = await response.json();
+                setStock(data);
+            } catch (err) {
+                setError(err.message)
+            } finally {
+                setLoading(false)
+            }
+        }
+        useEffect(() => {
+            //eslint-disble-next-line react-hooks/set-state-in-effect
+            loadGetStock();
+        }, []);
+    
     return(
         // className="grid gap-y-5 bg-blue-200 w-265 max-h-screen rounded-2xl"
         // row1
@@ -23,18 +54,19 @@ export default function Stock() {
                 </div>
             </div>
             {/* row2 */}
+            
             <div className="grid grid-cols-4 gap-x-0 ml-5.5 -mt-3">
                 <KpiCard
-                    icon={<Package size={30} className="bg-blue-500/20 p-1.5 rounded-4xl"/>} title="Total Stock Value" value="482,320 T" iconp={<ArrowUp/>} percent="8%" color={"flex gap-1.5 text-green-600"}
+                    icon={<Package size={30} className="bg-blue-500/20 p-1.5 rounded-4xl"/>} title="Total Stock Value" value={stock.totalValue} iconp={<ArrowUp/>} percent="8%" color={"flex gap-1.5 text-green-600"}
                 />
                 <KpiCard
-                    icon={<TriangleAlert size={30} className="bg-yellow-500/20 text-orange-500 p-1.5 rounded-4xl"/>} title="Low Stock" value="85" percent="7%" color={"flex gap-1.5 text-yellow-500"}
+                    icon={<TriangleAlert size={30} className="bg-yellow-500/20 text-orange-500 p-1.5 rounded-4xl"/>} title="Low Stock" value={stock.lowStock} percent="7%" color={"flex gap-1.5 text-yellow-500"}
                 />
                 <KpiCard
-                    icon={<SignalMedium size={30} className="bg-green-500/20 text-green-500 p-1.5  rounded-4xl"/>} title="Average Stock" value="95" percent="8%" color={"flex gap-1.5 text-green-600"}
+                    icon={<SignalMedium size={30} className="bg-green-500/20 text-green-500 p-1.5  rounded-4xl"/>} title="Average Stock" value={stock.averageStock} percent="8%" color={"flex gap-1.5 text-green-600"}
                 />
                 <KpiCard
-                    icon={<SignalHigh size={30} className="bg-red-500/20 text-red-500 p-1.5 rounded-4xl"/>} title="High Stock" value="1200"  percent="2%" color={"flex gap-1.5 text-red-600"}
+                    icon={<SignalHigh size={30} className="bg-red-500/20 text-red-500 p-1.5 rounded-4xl"/>} title="High Stock" value={stock.highStock}  percent="2%" color={"flex gap-1.5 text-red-600"}
                 />
             </div>
             {/* row3 */}

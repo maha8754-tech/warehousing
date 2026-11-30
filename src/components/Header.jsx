@@ -1,6 +1,6 @@
 "use client"
 
-import { AlignCenter, AlignCenterHorizontal, AlignEndVertical, AlignHorizontalJustifyCenter, AlignJustify, AlignStartHorizontalIcon, ArrowBigLeftDash, ArrowDown, ArrowDown01, ArrowLeftRight, Bell, Box, Boxes, BoxSelect, ChevronDown, ChevronDownCircle, ChevronLast, ChevronUpCircle, CircleQuestionMark, Home, HomeIcon, LayoutDashboard, LogIn, LogOut, Menu, MenuSquare, Search, Settings, Tags, TextAlignCenter, TextAlignStart, User } from "lucide-react"
+import { AlignCenter, AlignCenterHorizontal, AlignEndVertical, AlignHorizontalJustifyCenter, AlignJustify, AlignStartHorizontalIcon, ArrowBigLeftDash, ArrowDown, ArrowDown01, ArrowLeftRight, Bell, Box, Boxes, BoxSelect, ChevronDown, ChevronDownCircle, ChevronLast, ChevronUpCircle, CircleQuestionMark, Home, HomeIcon, LayoutDashboard, LogIn, LogOut, Menu, MenuSquare, Search, Settings, ShieldQuestionMark, Tags, TextAlignCenter, TextAlignStart, User } from "lucide-react"
 import { useState } from "react"
 import Modal from "./ModalAccount"
 
@@ -76,6 +76,18 @@ export default function Header({activePage}) {
                         </div>
                     </div>
                 )}
+                 {/* =============== UserGuide ====================== */}
+                {activePage === "UserGuide" && (
+                    <div className="flex gap-x-1 ml-0.2">
+                        <div className="flex items-center rounded-lg bg-blue-200/45 px-1.5 mr-1 h-8">
+                            <ShieldQuestionMark size={20} className="text-blue-500"/>
+                        </div>
+                        <div className="grid">
+                            <h3 className="text-[15px] text-black font-bold">UserGuide</h3>
+                            <span className="text-[10px] text-gray-400">Home / UserGuide</span>
+                        </div>
+                    </div>
+                )}
             </div>
             {/* ================ box-search ================= */}
             <div className="flex items-center">
@@ -114,9 +126,7 @@ export default function Header({activePage}) {
                             <li onClick={() => setModalOpen(true)} className="flex items-center rounded-lg gap-x-4 h-10 hover:bg-blue-200 hover:text-blue-700 cursor-pointer text-black">
                                 <User className="text-black"/>
                                 View Profile
-                                <Modal
-                                    modalOpen={modalOpen}
-                                />
+                                
                             </li>
                             <li className="flex items-center rounded-lg gap-x-4 h-10 hover:bg-blue-200 hover:text-blue-700 cursor-pointer text-black">
                                 <Settings className="text-black"/>
@@ -127,6 +137,10 @@ export default function Header({activePage}) {
                                 Suppport & About Us
                             </li>
                         </ul>
+                        <Modal
+                            modalOpen={modalOpen}
+                            setModalOpen={setModalOpen}
+                        />
                 </main>
                 {/* ================ seperator ===================== */}
                 <div className="w-65 border-b border-gray-200"></div>

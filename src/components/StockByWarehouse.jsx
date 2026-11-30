@@ -1,16 +1,45 @@
 import Link from "next/link";
 import { Package, Warehouse } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const WAREHOUSES = [
-  { id: "main", name: "Main Warehouse", quantity: 8000, icon: Warehouse, iconClass: "bg-blue-50 text-blue-600", barClass: "bg-blue-500" },
+  { id: "main", name: "Main Warehouse", quantity: 546, icon: Warehouse, iconClass: "bg-blue-50 text-blue-600", barClass: "bg-blue-500" },
   { id: "east", name: "East Warehouse", quantity: 8320, icon: Warehouse, iconClass: "bg-teal-50 text-teal-600", barClass: "bg-teal-500" },
   { id: "west", name: "West Warehouse", quantity: 5550, icon: Warehouse, iconClass: "bg-violet-50 text-violet-600", barClass: "bg-violet-500" },
   // { id: "other", name: "Other", quantity: 1000, icon: Package, iconClass: "bg-slate-100 text-slate-500", barClass: "bg-violet-400" },
 ];
 
 export default function StockByWarehouse({ warehouses = WAREHOUSES, viewAllHref = "/Movements" }) {
-  const total = warehouses.reduce((sum, { quantity }) => sum + quantity, 0);
+  // const total = warehouses.reduce((sum, { quantity }) => sum + quantity, 0);
 
+   const [warehouse, setWarehouse] = useState([])
+    // const [editId , setEditId] = useState(null)
+    // const [editPopup , setEditPopup] = useState(false)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState("")
+    // const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+    const loadGetWarehouse = async () => {
+        try {
+            const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+  
+            const response = await fetch(
+                `${baseUrl}/api/Warehouse`)
+            if (!response.ok) {
+                throw new Error("Error Get Warehouse")
+            }
+  
+            const data = await response.json();
+            setWarehouse(data);
+        } catch (err) {
+            setError(err.message)
+        } finally {
+            setLoading(false)
+        }
+    }
+    useEffect(() => {
+        //eslint-disble-next-line react-hooks/set-state-in-effect
+        loadGetWarehouse();
+    }, []);
   return (
     <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
       <header className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
@@ -20,15 +49,15 @@ export default function StockByWarehouse({ warehouses = WAREHOUSES, viewAllHref 
         </Link>
       </header>
 
-      {warehouses.length === 0 ? (
+      {warehouse.length === 0 ? (
         <p className="p-6 text-center text-sm text-slate-500">No warehouse data yet.</p>
       ) : (
         <ul className="px-4 py-2">
-          {warehouses.map(({ id, name, quantity, icon: Icon, iconClass, barClass }) => {
-            const percentage = total > 0 ? Math.round((quantity / total) * 100) : 0;
+          {warehouse.map((u) => {
+            const percentage = u.warehouseTotal > 0 ? Math.round((u.quantityTotal / u.warehouseTotal) * 100) : 0;
 
             return (
-              <li key={id} className="flex items-center gap-3 py-2.5">
+              <li key={u.warehouseId} className="flex items-center gap-3 py-2.5">
                 <span className={`grid size-9 shrink-0 place-items-center rounded-full ${iconClass}`}>
                   <Icon aria-hidden="true" className="size-4.5" />
                 </span>
@@ -37,7 +66,7 @@ export default function StockByWarehouse({ warehouses = WAREHOUSES, viewAllHref 
 
                 <div className="min-w-0 flex-1">
                   <div className="mb-1.5 flex items-baseline justify-between tabular-nums">
-                    <span className="text-sm font-medium text-slate-900">{quantity.toLocaleString("en-US")}</span>
+                    <span className="text-sm font-medium text-slate-900">{u.quantityTotal.toLocaleString("en-US")}</span>
                     <span className="text-xs text-slate-500">{percentage}%</span>
                   </div>
 
