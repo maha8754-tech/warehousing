@@ -7,5 +7,6 @@ namespace Backend_Feature_api.src.@internal
 	{
 		Task<List<Product>> GetUserPortfolio(AppUser user);
 		Task<Portfolio> CreateAsync(Portfolio portFolio);
+		Task<int> GetTotalSum(string userID);
 	}
 }

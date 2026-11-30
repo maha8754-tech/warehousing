@@ -24,6 +24,12 @@ namespace Backend_Feature_api.src.Service
 			return portFolio;
 		}
 
+		public async Task<int> GetTotalSum(string UserID)
+		{
+			return await _context.Portfolios.Where(p => p.AppUserID == UserID)
+				.SumAsync(p => p.Product.Quantity);
+		}
+
 		public async Task<List<Product>> GetUserPortfolio(AppUser user)
 		{
 			return await _context.Portfolios.Where(i => i.AppUserID == user.Id)
