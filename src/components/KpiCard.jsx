@@ -8,7 +8,7 @@ export default function KpiCard({ icon , title , value , iconp ,percent , color}
                 </div>
                 <div className="grid gap-y-0.5">
                     <h2 className="font-bold text-[13px] text-gray-400">{title}</h2>
-                    <span className="font-bold text-2xl text-black">{value} T</span>
+                    <span className="font-bold text-2xl text-black">{value}</span>
                     <span className={color}>
                         {iconp}
                         {percent}
