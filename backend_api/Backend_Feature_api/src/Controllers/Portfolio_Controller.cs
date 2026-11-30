@@ -39,7 +39,6 @@ namespace Backend_Feature_api.src.Controllers
 
 		[HttpPost]
 		[Authorize]
-
 		public async Task<IActionResult> AddPortfolio(string productName)
 		{
 			var username = User.GetUserName();
@@ -63,6 +62,7 @@ namespace Backend_Feature_api.src.Controllers
 			if (portfolioModel == null) return StatusCode(500, "Cant Create");
 			else return Created();
 		}
+		
 
 		[HttpGet("total_quantity/{userId}")]
 		//[Authorize]
@@ -88,7 +88,10 @@ namespace Backend_Feature_api.src.Controllers
 
 			var lowStocks = await _portfolioRepo.GetLowStock(userId);
 
-			return Ok(lowStocks);
+			return Ok(new
+			{
+				LowStocks = lowStocks
+			});
 		}
 
 		[HttpGet("total_highstock/{userId}")]
@@ -97,9 +100,12 @@ namespace Backend_Feature_api.src.Controllers
 			if (string.IsNullOrEmpty(userId))
 				return BadRequest("User ID is required.");
 
-			var lowStocks = await _portfolioRepo.GetHighStock(userId);
+			var highStocks = await _portfolioRepo.GetHighStock(userId);
 
-			return Ok(lowStocks);
+			return Ok(new
+			{
+				HighStocks = highStocks
+			});
 		}
 
 		[HttpGet("total_averagestock/{userId}")]
@@ -108,9 +114,13 @@ namespace Backend_Feature_api.src.Controllers
 			if (string.IsNullOrEmpty(userId))
 				return BadRequest("User ID is required.");
 
-			var lowStocks = await _portfolioRepo.GetAverageStock(userId);
+			var averageStocks = await _portfolioRepo.GetAverageStock(userId);
 
-			return Ok(lowStocks);
+			return Ok(new
+			{
+				AverageStocks = averageStocks
+			});;
+
 		}
 	}
 }

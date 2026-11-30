@@ -59,7 +59,7 @@ namespace Backend_Feature_api.Util
 			return $"{year}-{month}-{day} {now.ToString("H:m")}";
 		}
 
-		public static (string move_quantity,Movement_T move_T) Set_Movement_Type(int old_quantity,int current_quantity)
+		public static (string move_quantity,Movement_T move_T) Set_Movement_Type(long old_quantity,long current_quantity)
 		{
 			if (current_quantity >= old_quantity)
 				return ((current_quantity - old_quantity).ToString(), Movement_T.IN);
@@ -77,7 +77,7 @@ namespace Backend_Feature_api.Util
 				Movement_T.OUT => "-Out",
 			};
 		}
-		public static int Get_Real_Price(string price)
+		public static long Get_Real_Price(string price)
 		{
 			return int.Parse(price.Replace(",", ""));
 		}
