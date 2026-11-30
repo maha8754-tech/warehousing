@@ -5,6 +5,7 @@ using Backend_Feature_api.src.Model;
 using Backend_Feature_api.src.Service;
 using Backend_Feature_api.Util;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -149,6 +150,13 @@ app.MapGet("/test", () =>
     Console.WriteLine($"Result comma format: {result.comma_format}\nResult underscore format : {result.underscore_format}");
 
     return Results.Ok(result.comma_format);
+});
+
+app.MapGet("/reverse_test", () =>
+{
+    var result = Util.Get_Real_Price("482,320");
+
+    return Results.Ok(result + "" + result.GetType());
 });
 
 

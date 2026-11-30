@@ -77,5 +77,9 @@ namespace Backend_Feature_api.Util
 				Movement_T.OUT => "-Out",
 			};
 		}
+		public static int Get_Real_Price(string price)
+		{
+			return int.Parse(price.Replace(",", ""));
+		}
 	}
 }
