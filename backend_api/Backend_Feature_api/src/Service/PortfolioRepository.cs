@@ -25,28 +25,28 @@ namespace Backend_Feature_api.src.Service
 			return portFolio;
 		}
 
-		public async Task<int> GetAverageStock(string userID)
+		public async Task<long> GetAverageStock(string userID)
 		{
 			return await _context.Portfolios
 					.Where(p => p.AppUserID == userID)
 					.CountAsync(p => p.Product.Status == "Average Stock");
 		}
 
-		public async Task<int> GetHighStock(string userID)
+		public async Task<long> GetHighStock(string userID)
 		{
 			return await _context.Portfolios
 				.Where(p => p.AppUserID == userID)
 				.CountAsync(p => p.Product.Status == "High Stock");
 		}
 
-		public async Task<int> GetLowStock(string userID)
+		public async Task<long> GetLowStock(string userID)
 		{
 			return await _context.Portfolios
 				.Where(p => p.AppUserID == userID)
 				.CountAsync(p => p.Product.Status == "Low Stock");
 		}
 
-		public async Task<int> GetTotalSum(string UserID)
+		public async Task<long> GetTotalSum(string UserID)
 		{
 			var products = await _context.Portfolios
 				.Where(p => p.AppUserID == UserID)

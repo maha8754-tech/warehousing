@@ -103,8 +103,8 @@ namespace Backend_Feature_api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
+                    b.Property<long>("Quantity")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -163,13 +163,13 @@ namespace Backend_Feature_api.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "8ec884c4-d5d8-4580-9c58-7661ce5827ce",
+                            Id = "a4d32d4b-069c-47c6-b0fa-eef17daad7c8",
                             Name = "admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "e17fbfb1-7789-484d-9d98-215b961b48ef",
+                            Id = "9bed60a1-7060-4489-b6e0-379bc4f821d2",
                             Name = "user",
                             NormalizedName = "USER"
                         });
@@ -297,8 +297,8 @@ namespace Backend_Feature_api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<int>("Previous_Quantity")
-                        .HasColumnType("int");
+                    b.Property<long>("Previous_Quantity")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Price")
                         .IsRequired()
@@ -308,8 +308,8 @@ namespace Backend_Feature_api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
+                    b.Property<long>("Quantity")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Status")
                         .IsRequired()
