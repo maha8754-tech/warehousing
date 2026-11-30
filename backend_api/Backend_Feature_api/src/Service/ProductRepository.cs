@@ -8,12 +8,13 @@ using Backend_Feature_api.src.Mapper;
 using Backend_Feature_api.src.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
-using Price_Mapper = Backend_Feature_api.Util.Util;
+using Utils = Backend_Feature_api.Util.Util;
 using warehouse.Models;
+using System.Globalization;
 
 namespace Backend_Feature_api.src.Service
 {
-    public class ProductRepository : IProductRepository
+	public class ProductRepository : IProductRepository
     {
         private readonly ApplicationDbContext _context;
         private readonly IMovementRepository _movementRepo;
@@ -41,8 +42,10 @@ namespace Backend_Feature_api.src.Service
 						
 					product.Code = $"TEMP-{Guid.NewGuid():N}";
 
-                product.Price = Price_Mapper.ConvertTo_Formal_Price(productDTO.Price).comma_format;
-
+                product.Price = Utils.ConvertTo_Formal_Price(productDTO.Price).comma_format;
+                product.Previous_Quantity = 0; 
+                product.Quantity = productDTO.Quantity;
+                
 
 				await _context.product.AddAsync(product);
                 await _context.SaveChangesAsync();
@@ -51,14 +54,16 @@ namespace Backend_Feature_api.src.Service
 
                 await _context.SaveChangesAsync();
 
+                
+
                 var movement = new CreateMovementDTO
                 {
                     ProductName = product.ProductName,
-                    Datetime = DateTime.Now.ToString("HH:MM"),
-                    Quantity = 10,
-                    Type = "yo",
-                    warehouse = "yo"
-                };
+                    Datetime = Utils.Get_Date_Time(),
+                    Quantity = product.Quantity,
+                    Type = "+In", // HEREREREREERERERERE
+                    warehouse = Utils.Bind_To_WareHouse(product.Category)
+				};
 
                 await _movementRepo.CreateAsync(movement);
 
@@ -156,29 +161,43 @@ namespace Backend_Feature_api.src.Service
             return await _context.product.FirstOrDefaultAsync(i => i.ProductId == id);
         }
 
-        public async Task<Product> UpdateAsync(int id, UpdateProductDTO productDTO)
+		public async Task<Product?> GetByName(string productName)
+		{
+            return await _context.product.FirstOrDefaultAsync(i => i.ProductName == productName);
+		}
+
+		public async Task<Product> UpdateAsync(int id, UpdateProductDTO productDTO)
         {
             var old_product = await GetByIdAsync(id);
 
             if (old_product == null)
                 return null;
 
-            old_product.Price = productDTO.Price;
-            old_product.ProductName = productDTO.ProductName;
-            old_product.Status = productDTO.Status;
+            old_product.Price = Utils.ConvertTo_Formal_Price(productDTO.Price).comma_format;
+			old_product.ProductName = productDTO.ProductName;
+            old_product.Previous_Quantity = old_product.Quantity;
             old_product.Quantity = productDTO.Quantity;
 			old_product.Category = productDTO.Category;
 
-            await _context.SaveChangesAsync();
+			if (old_product.Quantity >= 1 && old_product.Quantity <= 100)
+				old_product.Status = "Low Stock";
+			else if (old_product.Quantity >= 101 && old_product.Quantity <= 500)
+				old_product.Status = "Average Stock";
+			else if (old_product.Quantity > 500)
+				old_product.Status = "High Stock";
 
-            var movement = new CreateMovementDTO
+			await _context.SaveChangesAsync();
+
+			var Type_Quantity = Utils.Set_Movement_Type(old_product.Previous_Quantity, old_product.Quantity);
+
+			var movement = new CreateMovementDTO
             {
-                Datetime = DateTime.Now.ToString("HH:mm"),
+                Datetime = Utils.Get_Date_Time(),
                 ProductName = old_product.ProductName,
-                Quantity = 100,
-                Type = "doesn't have any substutie",
-                warehouse = "empty"
-            };
+                Quantity = int.Parse(Type_Quantity.move_quantity),
+                Type = Utils.Convert_Movement_string(Type_Quantity.move_T),
+                warehouse = Utils.Bind_To_WareHouse(old_product.Category)
+			};
             await _movementRepo.CreateAsync(movement);
 
             return old_product;

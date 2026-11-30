@@ -37,8 +37,21 @@ namespace Backend_Feature_api.src.dbcontext
             };
 
             modelBuilder.Entity<IdentityRole>().HasData(roles);
-        }
+
+            modelBuilder.Entity<Portfolio>(x => x.HasKey(p => new { p.AppUserID, p.ProductId }));
+
+            modelBuilder.Entity<Portfolio>()
+                   .HasOne(p => p.AppUser)
+                   .WithMany(p => p.Portfolios)
+                   .HasForeignKey(p => p.AppUserID);
+
+			modelBuilder.Entity<Portfolio>()
+				   .HasOne(p => p.Product)
+				   .WithMany(p => p.Portfolios)
+				   .HasForeignKey(p => p.ProductId);
+		}
         public DbSet<Product> product { get; set; }
         public DbSet<Movement> movements { get; set; }
+        public DbSet<Portfolio> Portfolios { get; set; }
     }
 }

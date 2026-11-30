@@ -14,5 +14,6 @@ namespace Backend_Feature_api.src.@interface
         Task<Product> UpdateAsync(int id,UpdateProductDTO productDTO);
         Task<Product> DeleteAsync(int id);
         Task<bool> Exist(int id);
+        Task<Product?> GetByName(string productName);
     }
 }

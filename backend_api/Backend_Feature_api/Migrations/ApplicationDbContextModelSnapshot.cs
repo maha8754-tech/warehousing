@@ -119,6 +119,21 @@ namespace Backend_Feature_api.Migrations
                     b.ToTable("movements");
                 });
 
+            modelBuilder.Entity("Backend_Feature_api.src.Model.Portfolio", b =>
+                {
+                    b.Property<string>("AppUserID")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AppUserID", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Portfolios");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -148,13 +163,13 @@ namespace Backend_Feature_api.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "1f161384-0cbc-4509-9014-fd09afbaa165",
+                            Id = "8ec884c4-d5d8-4580-9c58-7661ce5827ce",
                             Name = "admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "47b1df59-a482-4dc8-96cf-d6f46d30d2ac",
+                            Id = "e17fbfb1-7789-484d-9d98-215b961b48ef",
                             Name = "user",
                             NormalizedName = "USER"
                         });
@@ -282,6 +297,9 @@ namespace Backend_Feature_api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<int>("Previous_Quantity")
+                        .HasColumnType("int");
+
                     b.Property<string>("Price")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -303,6 +321,25 @@ namespace Backend_Feature_api.Migrations
                         .IsUnique();
 
                     b.ToTable("product");
+                });
+
+            modelBuilder.Entity("Backend_Feature_api.src.Model.Portfolio", b =>
+                {
+                    b.HasOne("Backend_Feature_api.src.Model.AppUser", "AppUser")
+                        .WithMany("Portfolios")
+                        .HasForeignKey("AppUserID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("warehouse.Models.Product", "Product")
+                        .WithMany("Portfolios")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -354,6 +391,16 @@ namespace Backend_Feature_api.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Backend_Feature_api.src.Model.AppUser", b =>
+                {
+                    b.Navigation("Portfolios");
+                });
+
+            modelBuilder.Entity("warehouse.Models.Product", b =>
+                {
+                    b.Navigation("Portfolios");
                 });
 #pragma warning restore 612, 618
         }
