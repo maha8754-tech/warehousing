@@ -25,19 +25,26 @@ export default function Stock() {
                 // `${baseUrl}/api/Portfolio/total_highstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
                 // `${baseUrl}/api/Portfolio/total_averagestock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
                  
-                const response1 = await fetch(
-                    `${baseUrl}/api/Portfolio/total_quantity/dbf8c644-7649-4173-aa38-67ceb7f9b298`
-                    
-                )
-                const response2 = await fetch(
-                    `${baseUrl}/api/Portfolio/total_lowstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
-                )
-                if (!response1.ok & !response2.ok) {
-                    throw new Error("Error Get Stock")
+                const [response1 , response2 , response3 ,response4] = await Promise.all([
+                    fetch(`${baseUrl}/api/Portfolio/total_quantity/dbf8c644-7649-4173-aa38-67ceb7f9b298`),
+                    fetch(`${baseUrl}/api/Portfolio/total_lowstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`),
+                    fetch(`${baseUrl}/api/Portfolio/total_highstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`),
+                    fetch(`${baseUrl}/api/Portfolio/total_averagestock/dbf8c644-7649-4173-aa38-67ceb7f9b298`)
+                ])
+                if (!response1.ok || !response2.ok || !response3.ok || !response4.ok) {
+                    throw new Error("Error Get portfolio")
                 }
     
-                const data = await response1.json() & response2.json();
-                setPortfolio(data);
+                const [data1 , data2] = await Promise.all([
+                    response1.json(),
+                    response2.json(),
+                    response3.json(),
+                    response4.json()
+                ])
+                setPortfolio({
+                    totalQuantity: data1,
+                    lowStock: data2,
+                });
             } catch (err) {
                 setError(err.message)
             } finally {
