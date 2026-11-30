@@ -63,5 +63,21 @@ namespace Backend_Feature_api.src.Controllers
 			if (portfolioModel == null) return StatusCode(500, "Cant Create");
 			else return Created();
 		}
+
+		[HttpGet("total_quantity/{userId}")]
+		[Authorize]
+
+		public async Task<IActionResult> GetTotalSum([FromRoute] string userId)
+		{
+			if (string.IsNullOrEmpty(userId))
+				return BadRequest("User ID is required.");
+
+			var totalQuantity = await _portfolioRepo.GetTotalSum(userId); // convert it to the service
+
+			return Ok(new
+			{
+				TotalQuantity = totalQuantity
+			});
+		}
 	}
 }
