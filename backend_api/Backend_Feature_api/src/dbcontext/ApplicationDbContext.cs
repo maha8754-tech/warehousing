@@ -45,11 +45,11 @@ namespace Backend_Feature_api.src.dbcontext
                    .WithMany(p => p.Portfolios)
                    .HasForeignKey(p => p.AppUserID);
 
-			modelBuilder.Entity<Portfolio>()
-				   .HasOne(p => p.Product)
-				   .WithMany(p => p.Portfolios)
-				   .HasForeignKey(p => p.ProductId);
-		}
+            modelBuilder.Entity<Portfolio>()
+                   .HasOne(p => p.Product)
+                   .WithMany(p => p.Portfolios)
+                   .HasForeignKey(p => p.ProductId);
+        }
         public DbSet<Product> product { get; set; }
         public DbSet<Movement> movements { get; set; }
         public DbSet<Portfolio> Portfolios { get; set; }

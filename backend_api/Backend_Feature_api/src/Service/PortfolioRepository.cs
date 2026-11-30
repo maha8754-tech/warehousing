@@ -3,6 +3,7 @@ using Backend_Feature_api.src.@interface;
 using Backend_Feature_api.src.@internal;
 using Backend_Feature_api.src.Model;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata.Ecma335;
 using warehouse.Models;
 
 namespace Backend_Feature_api.src.Service
@@ -24,10 +25,40 @@ namespace Backend_Feature_api.src.Service
 			return portFolio;
 		}
 
+		public async Task<int> GetAverageStock(string userID)
+		{
+			return await _context.Portfolios
+					.Where(p => p.AppUserID == userID)
+					.CountAsync(p => p.Product.Status == "Average Stock");
+		}
+
+		public async Task<int> GetHighStock(string userID)
+		{
+			return await _context.Portfolios
+				.Where(p => p.AppUserID == userID)
+				.CountAsync(p => p.Product.Status == "High Stock");
+		}
+
+		public async Task<int> GetLowStock(string userID)
+		{
+			return await _context.Portfolios
+				.Where(p => p.AppUserID == userID)
+				.CountAsync(p => p.Product.Status == "Low Stock");
+		}
+
 		public async Task<int> GetTotalSum(string UserID)
 		{
-			return await _context.Portfolios.Where(p => p.AppUserID == UserID)
-				.SumAsync(p => p.Product.Quantity);
+			var products = await _context.Portfolios
+				.Where(p => p.AppUserID == UserID)
+				.Select(p => new
+				{
+					p.Product.Quantity,
+					p.Product.Price
+				})
+				.ToListAsync();
+
+			return products.Sum(p =>
+				p.Quantity * Util.Util.Get_Real_Price(p.Price));
 		}
 
 		public async Task<List<Product>> GetUserPortfolio(AppUser user)

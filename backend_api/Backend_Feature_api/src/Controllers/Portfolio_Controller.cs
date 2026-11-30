@@ -27,7 +27,7 @@ namespace Backend_Feature_api.src.Controllers
 		}
 
 		[HttpGet]
-		[Authorize]
+		//[Authorize]
 		public async Task<IActionResult> GetUserPortfolio()
 		{
 			var username = User.GetUserName();
@@ -65,7 +65,7 @@ namespace Backend_Feature_api.src.Controllers
 		}
 
 		[HttpGet("total_quantity/{userId}")]
-		[Authorize]
+		//[Authorize]
 
 		public async Task<IActionResult> GetTotalSum([FromRoute] string userId)
 		{
@@ -78,6 +78,39 @@ namespace Backend_Feature_api.src.Controllers
 			{
 				TotalQuantity = totalQuantity
 			});
+		}
+
+		[HttpGet("total_lowstock/{userId}")]
+		public async Task<IActionResult> GetLowStockCount([FromRoute] string userId)
+		{
+			if (string.IsNullOrEmpty(userId))
+				return BadRequest("User ID is required.");
+
+			var lowStocks = await _portfolioRepo.GetLowStock(userId);
+
+			return Ok(lowStocks);
+		}
+
+		[HttpGet("total_highstock/{userId}")]
+		public async Task<IActionResult> GetHighStockCount([FromRoute] string userId)
+		{
+			if (string.IsNullOrEmpty(userId))
+				return BadRequest("User ID is required.");
+
+			var lowStocks = await _portfolioRepo.GetHighStock(userId);
+
+			return Ok(lowStocks);
+		}
+
+		[HttpGet("total_averagestock/{userId}")]
+		public async Task<IActionResult> GetAverageStockCount([FromRoute] string userId)
+		{
+			if (string.IsNullOrEmpty(userId))
+				return BadRequest("User ID is required.");
+
+			var lowStocks = await _portfolioRepo.GetAverageStock(userId);
+
+			return Ok(lowStocks);
 		}
 	}
 }
