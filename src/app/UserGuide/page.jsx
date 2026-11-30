@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import Link from 'next/link';
+import { ArrowLeftRight, Boxes, Flag, HelpCircle, LayoutDashboard, Printer, Search, Tags } from 'lucide-react';
 
 /* ───────────────────────── Settings ───────────────────────── */
 const DEFAULT_LANG = 'en'; // 'en' | 'fa'
@@ -11,7 +12,7 @@ const FA_FONT_CSS = 'https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-Var
 const FA_FONT = { fontFamily: 'Vazirmatn, Tahoma, sans-serif' };
 
 const TABS = [
-  { id: 'start', icon: 'flag', views: ['tour', 'howto'] },
+  { id: 'start', icon:'flag', views: ['tour', 'howto'] },
   { id: 'dashboard', icon: 'grid', views: [], disabled: true },
   { id: 'products', icon: 'tag', views: ['tour', 'howto', 'reference'] },
   { id: 'stock', icon: 'boxes', views: ['tour', 'howto', 'reference'] },
@@ -231,17 +232,20 @@ function searchGuide(content, query) {
 }
 
 const ICONS = {
-  flag: 'M5 21V4m0 1h11l-2 4 2 4H5', grid: 'M4 4h6v8H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 16h6v4H4z',
-  tag: 'M3 12V4h8l10 10-7 7zM7.5 8h.01', boxes: 'M12 3l4 2.3v4.4L12 12 8 9.7V5.3zM8 12l4 2.3v4.4L8 21l-4-2.3v-4.4zM16 12l4 2.3v4.4L16 21l-4-2.3v-4.4z',
-  swap: 'M4 8h15l-4-4M20 16H5l4 4', help: 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M12 17h.01',
-  search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4', print: 'M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z',
+  flag: <Flag/>, grid: <LayoutDashboard/>,
+  tag: <Tags/> , boxes: <Boxes/>,
+  swap: <ArrowLeftRight/> , help: <HelpCircle/>,
+  search: <Search/>, print: <Printer/>,
 };
 
 function Icon({ name, className = 'h-5 w-5' }) {
   return (
-    <svg className={`shrink-0 ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={ICONS[name]} />
-    </svg>
+    <div>
+       {ICONS[name]}
+    </div> 
+    // <svg className={`shrink-0 ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    //   <path d={ICONS[name]} />
+    // </svg>
   );
 }
 
@@ -578,13 +582,13 @@ export default function UserGuide() {
         </label>
       </header>
 
-      <nav className="grid grid-cols-3 gap-1 rounded-2xl bg-white p-1.5 shadow-sm lg:grid-cols-6">
+      <nav className="grid grid-cols-6 gap-1 rounded-2xl bg-white p-1.5 shadow-sm">
         {TABS.map((t) => {
           const selected = !results && t.id === tab.id;
           return (
             <button key={t.id} type="button" disabled={t.disabled} aria-current={selected ? 'page' : undefined} onClick={() => go(t.id)}
               className={`cursor-pointer flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center text-xs font-semibold leading-5 sm:flex-row sm:gap-2 sm:text-sm ${selected ? 'bg-blue-600 text-white' : 'text-slate-600 enabled:hover:bg-blue-50'} disabled:cursor-not-allowed disabled:opacity-50`}>
-              <Icon name={t.icon} />
+              <Icon name={t.icon} className='w-5 h-5'/>
               <span>{content.tabs[t.id].label}</span>
               {t.disabled && <small className="rounded-full bg-slate-100 px-1.5 text-[10px]">{ui.soon}</small>}
             </button>
