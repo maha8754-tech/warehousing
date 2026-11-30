@@ -43,7 +43,7 @@ export default function Stock() {
                 ])
                 setPortfolio({
                     totalQuantity: data1,
-                    lowStock: data2,
+                    totalLowStock: data2,
                 });
             } catch (err) {
                 setError(err.message)
@@ -76,7 +76,7 @@ export default function Stock() {
                     icon={<Package size={30} className="bg-blue-500/20 p-1.5 rounded-4xl"/>} title="Total Stock Value" value={portfolio?.totalQuantity?.totalQuantity} iconp={<ArrowUp/>} percent="8%" color={"flex gap-1.5 text-green-600"}
                 />
                 <KpiCard
-                    icon={<TriangleAlert size={30} className="bg-yellow-500/20 text-orange-500 p-1.5 rounded-4xl"/>} title="Low Stock" value={portfolio?.lowStock?.lowStock} percent="7%" color={"flex gap-1.5 text-yellow-500"}
+                    icon={<TriangleAlert size={30} className="bg-yellow-500/20 text-orange-500 p-1.5 rounded-4xl"/>} title="Low Stock" value={portfolio?.totalLowStock?.totalLowStock} percent="7%" color={"flex gap-1.5 text-yellow-500"}
                 />
                 <KpiCard
                     icon={<SignalMedium size={30} className="bg-green-500/20 text-green-500 p-1.5  rounded-4xl"/>} title="Average Stock" value={"test"} percent="8%" color={"flex gap-1.5 text-green-600"}
