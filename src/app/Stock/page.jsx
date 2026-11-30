@@ -20,18 +20,23 @@ export default function Stock() {
         const loadGetStock = async () => {
             try {
                 const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    
-                const response = await fetch(
+
+                // `${baseUrl}/api/Portfolio/total_lowstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
+                // `${baseUrl}/api/Portfolio/total_highstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
+                // `${baseUrl}/api/Portfolio/total_averagestock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
+                 
+                const response1 = await fetch(
                     `${baseUrl}/api/Portfolio/total_quantity/dbf8c644-7649-4173-aa38-67ceb7f9b298`
-                    `${baseUrl}/api/Portfolio/total_lowstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
-                    `${baseUrl}/api/Portfolio/total_highstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
-                    `${baseUrl}/api/Portfolio/total_averagestock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
+                    
                 )
-                if (!response.ok) {
+                const response2 = await fetch(
+                    `${baseUrl}/api/Portfolio/total_lowstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`
+                )
+                if (!response1.ok & !response2.ok) {
                     throw new Error("Error Get Stock")
                 }
     
-                const data = await response.json();
+                const data = await response1.json() & response2.json();
                 setPortfolio(data);
             } catch (err) {
                 setError(err.message)
