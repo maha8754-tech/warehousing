@@ -14,7 +14,7 @@ using System.Globalization;
 
 namespace Backend_Feature_api.src.Service
 {
-    public class ProductRepository : IProductRepository
+	public class ProductRepository : IProductRepository
     {
         private readonly ApplicationDbContext _context;
         private readonly IMovementRepository _movementRepo;
@@ -161,7 +161,12 @@ namespace Backend_Feature_api.src.Service
             return await _context.product.FirstOrDefaultAsync(i => i.ProductId == id);
         }
 
-        public async Task<Product> UpdateAsync(int id, UpdateProductDTO productDTO)
+		public async Task<Product?> GetByName(string productName)
+		{
+            return await _context.product.FirstOrDefaultAsync(i => i.ProductName == productName);
+		}
+
+		public async Task<Product> UpdateAsync(int id, UpdateProductDTO productDTO)
         {
             var old_product = await GetByIdAsync(id);
 

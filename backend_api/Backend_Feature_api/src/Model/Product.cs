@@ -1,4 +1,5 @@
 ﻿
+using Backend_Feature_api.src.Model;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -22,4 +23,7 @@ public class Product
     public string Status { get; set; } = string.Empty;
     [Required]
     public int Previous_Quantity { get; set; } = 0;
+
+	public List<Portfolio> Portfolios { get; set; } = new List<Portfolio>();
+
 }
