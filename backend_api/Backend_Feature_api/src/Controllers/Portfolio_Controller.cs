@@ -1,0 +1,67 @@
+﻿using Backend_Feature_api.src.@interface;
+using Backend_Feature_api.src.@internal;
+using Backend_Feature_api.src.Model;
+using Backend_Feature_api.Util;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Formatters.Xml;
+using warehouse.Models;
+
+namespace Backend_Feature_api.src.Controllers
+{
+	[Route("api/Portfolio")]
+	[ApiController]
+	public class Portfolio_Controller : ControllerBase
+	{
+		private readonly UserManager<AppUser> _userManager;
+		private readonly IProductRepository _productRepository;
+		private readonly IPortfolioRepository _portfolioRepo;
+		public Portfolio_Controller(UserManager<AppUser> userManager,
+			IProductRepository productRepository,
+			IPortfolioRepository portfolioRepo)
+		{
+			_userManager = userManager;
+			_productRepository = productRepository;
+			_portfolioRepo = portfolioRepo;
+		}
+
+		[HttpGet]
+		[Authorize]
+		public async Task<IActionResult> GetUserPortfolio()
+		{
+			var username = User.GetUserName();
+			var appuser = await _userManager.FindByNameAsync(username);
+			var userPortfolio = await _portfolioRepo.GetUserPortfolio(appuser);
+
+			return Ok(userPortfolio);
+		}
+
+		[HttpPost]
+		[Authorize]
+
+		public async Task<IActionResult> AddPortfolio(string productName)
+		{
+			var username = User.GetUserName();
+			var appUser = await _userManager.FindByNameAsync(username);
+			var product = await _productRepository.GetByName(productName);
+
+			if (product == null) return BadRequest("Product not found");
+
+			var userPortfolio = await _portfolioRepo.GetUserPortfolio(appUser);
+
+			if (userPortfolio.Any(e => e.ProductName.ToLower() == productName.ToLower())) return BadRequest("cannot add an existing product");
+
+			var portfolioModel = new Portfolio
+			{
+				AppUserID = appUser.Id,
+				ProductId = product.ProductId
+			};
+
+			await _portfolioRepo.CreateAsync(portfolioModel);
+
+			if (portfolioModel == null) return StatusCode(500, "Cant Create");
+			else return Created();
+		}
+	}
+}
