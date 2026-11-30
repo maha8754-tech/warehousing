@@ -28,14 +28,14 @@ export default function Stock() {
                 const [response1 , response2 , response3 ,response4] = await Promise.all([
                     fetch(`${baseUrl}/api/Portfolio/total_quantity/dbf8c644-7649-4173-aa38-67ceb7f9b298`),
                     fetch(`${baseUrl}/api/Portfolio/total_lowstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`),
-                    fetch(`${baseUrl}/api/Portfolio/total_highstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`),
-                    fetch(`${baseUrl}/api/Portfolio/total_averagestock/dbf8c644-7649-4173-aa38-67ceb7f9b298`)
+                    fetch(`${baseUrl}/api/Portfolio/total_averagestock/dbf8c644-7649-4173-aa38-67ceb7f9b298`),
+                    fetch(`${baseUrl}/api/Portfolio/total_highstock/dbf8c644-7649-4173-aa38-67ceb7f9b298`)
                 ])
                 if (!response1.ok || !response2.ok || !response3.ok || !response4.ok) {
                     throw new Error("Error Get portfolio")
                 }
     
-                const [data1 , data2] = await Promise.all([
+                const [data1 , data2 , data3 , data4] = await Promise.all([
                     response1.json(),
                     response2.json(),
                     response3.json(),
@@ -43,7 +43,9 @@ export default function Stock() {
                 ])
                 setPortfolio({
                     totalQuantity: data1,
-                    totalLowStock: data2,
+                    lowStocks: data2,
+                    averageStocks: data3,
+                    highStocks: data4
                 });
             } catch (err) {
                 setError(err.message)
@@ -76,13 +78,13 @@ export default function Stock() {
                     icon={<Package size={30} className="bg-blue-500/20 p-1.5 rounded-4xl"/>} title="Total Stock Value" value={portfolio?.totalQuantity?.totalQuantity} iconp={<ArrowUp/>} percent="8%" color={"flex gap-1.5 text-green-600"}
                 />
                 <KpiCard
-                    icon={<TriangleAlert size={30} className="bg-yellow-500/20 text-orange-500 p-1.5 rounded-4xl"/>} title="Low Stock" value={portfolio?.totalLowStock?.totalLowStock} percent="7%" color={"flex gap-1.5 text-yellow-500"}
+                    icon={<TriangleAlert size={30} className="bg-yellow-500/20 text-orange-500 p-1.5 rounded-4xl"/>} title="Low Stock" value={portfolio?.lowStocks?.lowStocks} percent="7%" color={"flex gap-1.5 text-yellow-500"}
                 />
                 <KpiCard
-                    icon={<SignalMedium size={30} className="bg-green-500/20 text-green-500 p-1.5  rounded-4xl"/>} title="Average Stock" value={"test"} percent="8%" color={"flex gap-1.5 text-green-600"}
+                    icon={<SignalMedium size={30} className="bg-green-500/20 text-green-500 p-1.5  rounded-4xl"/>} title="Average Stock" value={portfolio?.averageStocks?.averageStocks} percent="8%" color={"flex gap-1.5 text-green-600"}
                 />
                 <KpiCard
-                    icon={<SignalHigh size={30} className="bg-red-500/20 text-red-500 p-1.5 rounded-4xl"/>} title="High Stock" value={"test"}  percent="2%" color={"flex gap-1.5 text-red-600"}
+                    icon={<SignalHigh size={30} className="bg-red-500/20 text-red-500 p-1.5 rounded-4xl"/>} title="High Stock" value={portfolio?.highStocks?.highStocks}  percent="2%" color={"flex gap-1.5 text-red-600"}
                 />
             </div>
             {/* row3 */}
