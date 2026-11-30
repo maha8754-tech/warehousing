@@ -57,7 +57,7 @@ export default function Stock() {
             
             <div className="grid grid-cols-4 gap-x-0 ml-5.5 -mt-3">
                 <KpiCard
-                    icon={<Package size={30} className="bg-blue-500/20 p-1.5 rounded-4xl"/>} title="Total Stock Value" value={portfolio.totalQuantity + "t"} iconp={<ArrowUp/>} percent="8%" color={"flex gap-1.5 text-green-600"}
+                    icon={<Package size={30} className="bg-blue-500/20 p-1.5 rounded-4xl"/>} title="Total Stock Value" value={portfolio.totalQuantity} iconp={<ArrowUp/>} percent="8%" color={"flex gap-1.5 text-green-600"}
                 />
                 <KpiCard
                     icon={<TriangleAlert size={30} className="bg-yellow-500/20 text-orange-500 p-1.5 rounded-4xl"/>} title="Low Stock" value={portfolio.lowStock} percent="7%" color={"flex gap-1.5 text-yellow-500"}
