@@ -186,26 +186,26 @@ export default function Modal({modalOpen , setModalOpen , tabModal , setTabModal
                             )}
                             {tabModal === "About" && (
                                 <div className=" h-full">
-                                    <div className="grid grid-rows-3 gap-y-10">
-                                        <div className="flex">
-                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
-                                            <div className="grid">
-                                                <span>Mahdi Rush : ProjectManager & Front-End Develoer</span>
-                                                <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
+                                    <div className="grid grid-rows-3 gap-y-10 justify-center mt-6">
+                                        <div className="flex gap-x-5">
+                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15 rounded-4xl"/>
+                                            <div className="grid font-bold">
+                                                <span className="text-blue-500">Mahdi Rush : @Rush</span>
+                                                <p className="text-green-500">ProjectManager & Front-End Develoer</p>
                                             </div>
                                         </div>
-                                        <div className="flex">
-                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
-                                            <div className="grid">
-                                                <span>Mahdi Norozi : Back-End Develoer & DB Admin(DBA)</span>
-                                                <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
+                                        <div className="flex gap-x-5">
+                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15 rounded-4xl"/>
+                                            <div className="grid font-bold">
+                                                <span className="text-blue-500">Mahdi Norozi : @MahdiNO</span>
+                                                <p className="text-green-500">Back-End Develoer & DB Admin(DBA)</p>
                                             </div>
                                         </div>
-                                        <div className="flex">
-                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
-                                            <div className="grid">
-                                                <span>Farzad JebeliNezhad : Diagram Designer & Analyst </span>
-                                                <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
+                                        <div className="flex gap-x-5">
+                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15 rounded-4xl"/>
+                                            <div className="grid font-bold ">
+                                                <span className="text-blue-500">Farzad JebeliNezhad : @Farzad</span>
+                                                <p className="text-green-500">Diagram Designer & Analyst</p>
                                             </div>
                                         </div>
                                     </div>
