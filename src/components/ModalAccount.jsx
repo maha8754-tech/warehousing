@@ -3,38 +3,220 @@
 import { CircleQuestionMark, Settings, User, XCircle } from "lucide-react"
 import { useState } from "react"
 
-export default function Modal({modalOpen , setModalOpen , tabModal , setTabModal}) {
-    // const [tabModal , setTabModal] = useState("")
+export default function Modal({modalOpen , setModalOpen , tabModal , setTabModal , tabTitle , setTabTitle }) {
+    // const [tabTitle , setTabTitle] = useState()
+
+    const titles ={
+        1: "Information Profile",
+        2: "Setting & Edit Accounting",
+        3: "Developers & Analysor"
+    }
     return(
         <>
             {modalOpen &&(
                 <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/50">
-                    <div className="grid grid-cols-1 bg-blue-200/70 w-180 h-100 rounded-2xl">
-                        <header>
-                            <XCircle onClick={() => setModalOpen(false)}/>
+                    <div className="grid grid-cols-1 z-10 bg-blue-300/85 w-195 h-100 rounded-2xl">
+                        <header className="grid grid-cols-[5%_95%] bg-white h-12 rounded-t-2xl place-items-center-safe">
+                            <XCircle className="cursor-pointer" onClick={() => setModalOpen(false)}/>
+                            <span>
+                                {titles[tabTitle]}
+                            </span>
                         </header>
-                        <main className="">
+                        <main className="h-76">
                             {tabModal === "profile" && (
-                                <div className="border-4 border-red-700 h-86">
-
+                                <div className="h-full">
+                                    <div className="grid grid-cols-3 place-self-center-safe h-full">
+                                        <div className="flex items-center-safe justify-center">
+                                            <img src="/warehousing/hatamTehrani.jpg" alt="hjghj" className="w-45 h-45 rounded-2xl"/>
+                                        </div>
+                                        <div className="grid">
+                                            <ul className="grid gap-y-10 place-content-center">
+                                                <li className="flex gap-x-1">
+                                                    <strong>FullName :</strong>
+                                                    <span className="text-gray-600">
+                                                        mahdi rush
+                                                    </span>
+                                                </li>
+                                                <li className="flex gap-x-1">
+                                                    <strong>UserName :</strong>
+                                                    <span className="text-gray-600">
+                                                        @mahdirush
+                                                    </span>
+                                                </li>
+                                                <li className="flex gap-x-1">
+                                                    <strong>PhoneNumber :</strong>
+                                                    <span className="text-gray-600">
+                                                        0913285496
+                                                    </span>
+                                                </li>
+                                                <li className="flex gap-x-1">
+                                                    <strong>E-mail :</strong>
+                                                    <span className="text-gray-600">
+                                                        dlkfg@gmail.com
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div className="grid">
+                                            <ul className="grid gap-y-10 place-content-center">
+                                                <li className="flex gap-x-1">
+                                                    <strong>RuleCompany :</strong>
+                                                    <span className="text-gray-600">
+                                                        Administrator
+                                                    </span>
+                                                </li>
+                                                <li className="flex gap-x-1">
+                                                    <strong>NationalID :</strong>
+                                                    <span className="text-gray-600">
+                                                        6543765775
+                                                    </span>
+                                                </li>
+                                                <li className="flex gap-x-1">
+                                                    <strong>Admin :</strong>
+                                                    <span className="text-gray-600">
+                                                        mahdi rush
+                                                    </span>
+                                                </li>
+                                                <li className="flex gap-x-1">
+                                                    <strong>Group :</strong>
+                                                    <span className="text-gray-600">
+                                                        Finance
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
                             )}
                             {tabModal === "Setting" && (
-                                <div className="border-4 border-purple-700 h-86">
+                                <div className="b h-full">
+                                    <div>
+                                        <form className="flex flex-col w-143 items-center-safe mt-15 justify-center gap-3">
+                  <div className="grid grid-cols-2 gap-2 w-full">
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="Name" className="text-sm text-red-600">
+                        نام و نام خانوادگی
+                      </label>
+                      <input 
+                        type="text" 
+                        name="fullName"
+                        required
+                        autoComplete="name"
+                        placeholder="علی مرتضوی"
+                        // value={formData.userName}
+                        // onChange={handleChange}
+                        // pattern="09[0-9]{9}"
+                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                      />
+                    </div>
 
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="Email" className="text-sm text-red-600">
+                        ایمیل
+                      </label>
+                      <input 
+                        type="email" 
+                        name="email"
+                        required
+                        autoComplete="email"
+                        placeholder="example@gmail.com"
+                        // value={formData.email}
+                        // onChange={handleChange}
+                        pattern="[a-zA-Z0-9._-]+@[a-zA-Z]+\.[a-zA-Z]{2,}"
+                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="Password" className="text-sm text-red-600">
+                        رمز عبور
+                      </label>
+                      <input 
+                        type="password" 
+                        name="password"
+                        required
+                        // autoComplete="phone"
+                        // placeholder=""
+                        // value={formData.passwordHash}
+                        // onChange={handleChange}
+                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{8,}"
+                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="phone" className="text-sm text-red-600">
+                        موبایل
+                      </label>
+                      <input 
+                        type="tel"
+                        name="mobile"
+                        required
+                        autoComplete="phone"
+                        placeholder="09xxxxxxxxx"
+                        // value={formData.phoneNumber}
+                        // onChange={handleChange}
+                        pattern="09[0-9]{9}"
+                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                      />
+                    </div>
+
+                    
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="image" className="text-sm text-red-600">
+                        پروفایل
+                      </label>
+                      <input 
+                        type="file"
+                        // name="mobile"
+                        accept="image/*"
+                        required
+                        // autoComplete="phone"
+                        // placeholder="09xxxxxxxxx"
+                        // value={formData.mobile}
+                        // onChange={handleImageChange}
+                        // pattern="09[0-9]{9}"
+                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                      />
+                    </div>
+                    </div>
+                    </form>
+                             </div>
                                 </div>
                             )}
                             {tabModal === "About" && (
-                                <div className="border-4 border-pink-700 h-86">
-
+                                <div className=" h-full">
+                                    <div className="grid grid-rows-3 gap-y-10">
+                                        <div className="flex">
+                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
+                                            <div className="grid">
+                                                <span>Mahdi rush : ProjectManager & Front-End Develoer</span>
+                                                <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
+                                            </div>
+                                        </div>
+                                        <div className="flex">
+                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
+                                            <div className="grid">
+                                                <span>Mahdi rush : ProjectManager & Front-End Develoer</span>
+                                                <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
+                                            </div>
+                                        </div>
+                                        <div className="flex">
+                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
+                                            <div className="grid">
+                                                <span>Mahdi rush : ProjectManager & Front-End Develoer</span>
+                                                <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             )}
                         </main>
-                        <footer className="flex shrink-0 justify-items-center-safe w-39 mt-auto translate-x-70.5 mb-3">
+                        <footer className="flex shrink-0 justify-items-center-safe w-39 mt-auto translate-x-80 mb-3">
                             <div className="flex items-center justify-center bg-white/35 w-50 h-10 rounded-3xl gap-x-8 ">
-                                <User onClick={() => setTabModal("profile")} className={tabModal === "profile" ? "bg-blue-500" : ""}/>
-                                <Settings onClick={() => setTabModal("Setting")}  className={tabModal === "Setting" ? "bg-blue-500" : ""}/>
-                                <CircleQuestionMark onClick={() => setTabModal("About")}  className={tabModal === "About" ? "bg-blue-500" : ""}/>
+                                <User onClick={() => setTabModal("profile") & setTabTitle(1)} className={tabModal === "profile" ? "bg-blue-500 rounded-2xl" : "cursor-pointer"}/>
+                                <Settings onClick={() => setTabModal("Setting") & setTabTitle(2)}  className={tabModal === "Setting" ? "bg-blue-500 rounded-2xl" : "cursor-pointer"}/>
+                                <CircleQuestionMark onClick={() => setTabModal("About") & setTabTitle(3)}  className={tabModal === "About" ? "bg-blue-500 rounded-2xl" : "cursor-pointer"}/>
                             </div>
                         </footer>
                     </div>

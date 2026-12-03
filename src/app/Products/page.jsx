@@ -257,7 +257,7 @@ export default function Products() {
             <div className="grid grid-cols-[47%_35%_18%] bg-white h-13 place-content-center m-auto w-257 border-2 border-gray-200 rounded-xl">
                 {/* search */}
                 <div className="flex ml-1.5">
-                    <Search size={20} className="absolute ml-2 top-44 text-gray-400" />
+                    <Search size={20} className="invisible z-0 ml-2 top-44 text-gray-400" />
                     <input 
                         type="search" 
                         name="search" 

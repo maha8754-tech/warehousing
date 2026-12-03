@@ -8,6 +8,13 @@ export default function Header({activePage}) {
     const [isOpan , setIsOpen] = useState("false")
     const [modalOpen , setModalOpen] = useState(false)
     const [tabModal , setTabModal] = useState("")
+    
+    const titles ={
+        1: "Information Profile",
+        2: "Setting & Edit Accounting",
+        3: "Developers & Analysor"
+    }
+    const [tabTitle , setTabTitle] = useState(titles)
     return(
         // w-265
         <div className="grid grid-cols-[38%_36%_26%] w-265">
@@ -124,16 +131,16 @@ export default function Header({activePage}) {
                 <div className="w-65 border-b border-gray-200 z-50"></div>
                 <main className="grid items-center h-40">
                         <ul className="grid gap-y-5 ml-3">
-                            <li onClick={() => setModalOpen(true) & setTabModal("profile")} className="flex items-center rounded-lg gap-x-4 h-10 hover:bg-blue-200 hover:text-blue-700 cursor-pointer text-black">
+                            <li onClick={() => setModalOpen(true) & setTabModal("profile") & setTabTitle(1)} className="flex items-center rounded-lg gap-x-4 h-10 hover:bg-blue-200 hover:text-blue-700 cursor-pointer text-black">
                                 <User className="text-black"/>
                                 View Profile
                                 
                             </li>
-                            <li onClick={() => setModalOpen(true) & setTabModal("Setting")} className="flex items-center rounded-lg gap-x-4 h-10 hover:bg-blue-200 hover:text-blue-700 cursor-pointer text-black">
+                            <li onClick={() => setModalOpen(true) & setTabModal("Setting") & setTabTitle(2)} className="flex items-center rounded-lg gap-x-4 h-10 hover:bg-blue-200 hover:text-blue-700 cursor-pointer text-black">
                                 <Settings className="text-black"/>
                                 Accounnt Settings
                             </li>
-                            <li onClick={() => setModalOpen(true) & setTabModal("About")} className="flex items-center rounded-lg gap-x-4 h-10 hover:bg-blue-200 hover:text-blue-700 cursor-pointer text-black">
+                            <li onClick={() => setModalOpen(true) & setTabModal("About") & setTabTitle(3)} className="flex items-center rounded-lg gap-x-4 h-10 hover:bg-blue-200 hover:text-blue-700 cursor-pointer text-black">
                                 <CircleQuestionMark className="text-black"/>
                                 Suppport & About Us
                             </li>
@@ -143,7 +150,8 @@ export default function Header({activePage}) {
                             setModalOpen={setModalOpen}
                             tabModal ={tabModal}
                             setTabModal={setTabModal}
-
+                            tabTitle = {tabTitle}
+                            setTabTitle ={setTabTitle}
                         />
                 </main>
                 {/* ================ seperator ===================== */}

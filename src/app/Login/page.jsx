@@ -88,12 +88,13 @@ export default function Login(){
     const [image , setImage] = useState("");
     const [home , setHome] = useState(false)
     const [formLs , setFormLs] = useState("login")
+    
     const [formData, setFormData] = useState({
-      fullName: '',
-      email: '',
-      password: '',
-      mobile: '',
-      image: '',
+      userName: "",
+      email: "",
+      passwordHash: "",
+      phoneNumber: "",
+      image: "",
   });
     
     const [imageFile, setImageFile] = useState('null');
@@ -109,58 +110,58 @@ export default function Login(){
 
     if(!image) return null;
 
-//   const handleChange = (e) => {
-//     setFormData({ ...formData, [e.target.name]: e.target.value });
-//   };
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
-//   const handleImageChange = (e) => {
-//     const file = e.target.files[0]
-//     if (file) {
-//       setImageFile(file)
-//       setImagePreview(URL.createObjectURL(file))
-//     }
-//   }
+  const handleImageChange = (e) => {
+    const file = e.target.files[0]
+    if (file) {
+      setImageFile(file)
+      setImagePreview(URL.createObjectURL(file))
+    }
+  }
 
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
-//     setLoading(true);
-//     setMessage('');
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage('');
 
-//     try {
-//       const data = new FormData() 
-//       data.append('fullName' , formData.fullName)
-//       data.append('email' , formData.email)
-//       data.append('password' , formData.password)
-//       data.append('mobile' , formData.mobile)
-//       if (imageFile) {
-//         data.append('image' , imageFile)
-//       }
+    try {
+      const data = new FormData() 
+      data.append('userName' , formData.userName)
+      data.append('email' , formData.email)
+      data.append('passwordHash' , formData.passwordHash)
+      data.append('phoneNumber' , formData.phoneNumber)
+      if (imageFile) {
+        data.append('image' , imageFile)
+      }
 
 
-//       const res = await fetch('/api/users', {
-//         method: 'POST',
-//         // headers: { 'Content-Type': 'application/json' },
-//         body: data,
-//         // body: JSON.stringify(formData),
-//       });
+      const res = await fetch('/api/users', {
+        method: 'POST',
+        // headers: { 'Content-Type': 'application/json' },
+        body: data,
+        // body: JSON.stringify(formData),
+      });
 
-//       const result = await res.json();
+      const result = await res.json();
 
-//       if (res.ok) {
-//         setMessage('✅ ' + result.message);
-//         setFormData({ fullName: '', email: '', password: '' , mobile: '' , image:''});
-//         setImageFile(null)
-//         setImagePreview(null)
-//         // setFormData({ email: '' , mobile: ''});
-//       } else {
-//         setMessage('❌ ' + result.message);
-//       }
-//     } catch (error) {
-//       setMessage('❌ خطا در ارتباط با سرور');
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
+      if (res.ok) {
+        setMessage('✅ ' + result.message);
+        setFormData({ userName: '', email: '', passwordHash: '' , phoneNumber: '' , image:''});
+        setImageFile(null)
+        setImagePreview(null)
+        // setFormData({ email: '' , mobile: ''});
+      } else {
+        setMessage('❌ ' + result.message);
+      }
+    } catch (error) {
+      setMessage('❌ خطا در ارتباط با سرور');
+    } finally {
+      setLoading(false);
+    }
+  };
 
     return(
         <div className="relative min-h-screen overflow-hidden">
@@ -186,31 +187,7 @@ export default function Login(){
             {/* form */}
             {formLs === "login" &&(
               <div className="flex flex-col mt-15 items-center w-full max-w-xl h-130 rounded-2xl bg-white/20 p-8 shadow-xl backdrop-blur-md">
-                <div className="grid grid-cols-[30%_60%_30%]">
-                  {/* image user */}
-                  <div className="flex -mr-10 -mt-22 items-center justify-center bg-gray-200 border-5 border-b-white border-t-white w-30 h-30 rounded-full">
-                    {emailStatus === 'exists' && (
-                      <img src={userImage || '/default-avatar.png'} alt={userName} className="rounded-full"/>
-                    )}
-                  </div>
-                  <div className="-mt-12">
-                    <div className="text-4xl">- - - - - -</div>
-                    {!checkingEmail && emailStatus === null && (
-                      <HelpCircle size={50} className="absolute -top-5 right-67 text-gray-600 bg-white/50 rounded-4xl"/>
-                    )}
-                    {!checkingEmail && emailStatus === 'exists' && (
-                      <CheckCircle size={50} className="absolute -top-5 right-67 text-green-500 bg-green-900 rounded-4xl"/>
-                    )}
-                    {!checkingEmail && emailStatus === 'not-found' && (
-                      <XCircle size={50} className="absolute -top-5 right-67 text-red-500 bg-red-900 rounded-4xl"/>
-                    )}
-                    {/* <X size={50} className="absolute -top-5 right-67 text-red-500"/> */}
-                  </div>
-                  {/* logo crweb */}
-                  <div className="flex -mr-10 -mt-22 items-center justify-center bg-purple-300 w-30 h-30 rounded-full">
-                    <h1 className=" flex text-2xl text-center">CRWEB</h1>
-                  </div>
-                </div>
+                
                 {/* onSubmit={handleLogin} */}
                 <form className="flex flex-1 flex-col -mt-12 justify-center gap-3">
 
@@ -295,8 +272,8 @@ export default function Login(){
                         required
                         autoComplete="name"
                         placeholder="علی مرتضوی"
-                        value={formData.fullName}
-                        // onChange={handleChange}
+                        value={formData.userName}
+                        onChange={handleChange}
                         // pattern="09[0-9]{9}"
                         className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
                       />
@@ -313,7 +290,7 @@ export default function Login(){
                         autoComplete="email"
                         placeholder="example@gmail.com"
                         value={formData.email}
-                        // onChange={handleChange}
+                        onChange={handleChange}
                         pattern="[a-zA-Z0-9._-]+@[a-zA-Z]+\.[a-zA-Z]{2,}"
                         className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
                       />
@@ -329,8 +306,8 @@ export default function Login(){
                         required
                         // autoComplete="phone"
                         // placeholder=""
-                        value={formData.password}
-                        // onChange={handleChange}
+                        value={formData.passwordHash}
+                        onChange={handleChange}
                         pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{8,}"
                         className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
                       />
@@ -346,8 +323,8 @@ export default function Login(){
                         required
                         autoComplete="phone"
                         placeholder="09xxxxxxxxx"
-                        value={formData.mobile}
-                        // onChange={handleChange}
+                        value={formData.phoneNumber}
+                        onChange={handleChange}
                         pattern="09[0-9]{9}"
                         className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
                       />
@@ -355,7 +332,7 @@ export default function Login(){
 
                     
                     <div className="flex flex-col gap-2">
-                      <label htmlFor="phone" className="text-sm text-red-600">
+                      <label htmlFor="image" className="text-sm text-red-600">
                         پروفایل
                       </label>
                       <input 
@@ -366,7 +343,7 @@ export default function Login(){
                         // autoComplete="phone"
                         // placeholder="09xxxxxxxxx"
                         // value={formData.mobile}
-                        // onChange={handleImageChange}
+                        onChange={handleImageChange}
                         // pattern="09[0-9]{9}"
                         className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
                       />
