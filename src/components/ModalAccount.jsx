@@ -190,21 +190,21 @@ export default function Modal({modalOpen , setModalOpen , tabModal , setTabModal
                                         <div className="flex">
                                             <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
                                             <div className="grid">
-                                                <span>Mahdi rush : ProjectManager & Front-End Develoer</span>
+                                                <span>Mahdi Rush : ProjectManager & Front-End Develoer</span>
                                                 <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
                                             </div>
                                         </div>
                                         <div className="flex">
                                             <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
                                             <div className="grid">
-                                                <span>Mahdi rush : ProjectManager & Front-End Develoer</span>
+                                                <span>Mahdi Norozi : Back-End Develoer & DB Admin(DBA)</span>
                                                 <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
                                             </div>
                                         </div>
                                         <div className="flex">
                                             <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15"/>
                                             <div className="grid">
-                                                <span>Mahdi rush : ProjectManager & Front-End Develoer</span>
+                                                <span>Farzad JebeliNezhad : Diagram Designer & Analyst </span>
                                                 <p>ghjfdgdhfhfhjghjghjddddddddddddddddddddddddd</p>
                                             </div>
                                         </div>
