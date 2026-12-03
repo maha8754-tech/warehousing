@@ -15,8 +15,8 @@ export default function Modal({modalOpen , setModalOpen , tabModal , setTabModal
         <>
             {modalOpen &&(
                 <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/50">
-                    <div className="grid grid-cols-1 z-10 bg-blue-300/85 w-195 h-100 rounded-2xl">
-                        <header className="grid grid-cols-[5%_95%] bg-white h-12 rounded-t-2xl place-items-center-safe">
+                    <div className="grid grid-cols-1 z-10 bg-white w-195 h-100 rounded-2xl">
+                        <header className="grid grid-cols-[5%_95%] bg-blue-300 h-12 rounded-t-2xl place-items-center-safe">
                             <XCircle className="cursor-pointer" onClick={() => setModalOpen(false)}/>
                             <span>
                                 {titles[tabTitle]}
@@ -213,10 +213,10 @@ export default function Modal({modalOpen , setModalOpen , tabModal , setTabModal
                             )}
                         </main>
                         <footer className="flex shrink-0 justify-items-center-safe w-39 mt-auto translate-x-80 mb-3">
-                            <div className="flex items-center justify-center bg-white/35 w-50 h-10 rounded-3xl gap-x-8 ">
-                                <User onClick={() => setTabModal("profile") & setTabTitle(1)} className={tabModal === "profile" ? "bg-blue-500 rounded-2xl" : "cursor-pointer"}/>
-                                <Settings onClick={() => setTabModal("Setting") & setTabTitle(2)}  className={tabModal === "Setting" ? "bg-blue-500 rounded-2xl" : "cursor-pointer"}/>
-                                <CircleQuestionMark onClick={() => setTabModal("About") & setTabTitle(3)}  className={tabModal === "About" ? "bg-blue-500 rounded-2xl" : "cursor-pointer"}/>
+                            <div className="flex items-center justify-center bg-black/35 w-50 h-10 rounded-3xl gap-x-8 ">
+                                <User size={28} onClick={() => setTabModal("profile") & setTabTitle(1)} className={tabModal === "profile" ? "bg-blue-500 rounded-xl p-1" : "cursor-pointer"}/>
+                                <Settings size={28} onClick={() => setTabModal("Setting") & setTabTitle(2)}  className={tabModal === "Setting" ? "bg-blue-500 rounded-xl p-1" : "cursor-pointer"}/>
+                                <CircleQuestionMark size={28} onClick={() => setTabModal("About") & setTabTitle(3)}  className={tabModal === "About" ? "bg-blue-500 rounded-xl p-1" : "cursor-pointer"}/>
                             </div>
                         </footer>
                     </div>
