@@ -21,9 +21,9 @@ export default function Products() {
     const loadGetProducts = async () => {
         try {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-
+            // `${baseUrl}/api/Products`
             const response = await fetch(
-                `${baseUrl}/api/Products`)
+                `${baseUrl}/api/Portfolio/me_product`)
             if (!response.ok) {
                 throw new Error("Error Get Products")
             }
