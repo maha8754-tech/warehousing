@@ -69,21 +69,25 @@ export default function Login(){
                     body: JSON.stringify(loginData)
                   }
                 )
-                const result = await response.json()
-                console.log("api response :" , response.status)
+                const text = await response.text()
+                const result = text? JSON.parse(text):{}
+                console.log("api response:" , response.status)
                 if (!response.ok) {
                   throw new Error(
                     result.message || "Login failed"
                   )
                 }
+                localStorage.setItem("token",result.token)
+                console.log("SAVED:", localStorage.getItem("token"))
+                await login(result.token)
                 router.replace("/Home")
 
-                const success = await login(
-                  result.data.Token
-                )
-                if (!success) {
-                  throw new Error("Not success userInfo Get")
-                }
+                // const success = await login(
+                //   result.data.Token
+                // )
+                // if (!success) {
+                //   throw new Error("Not success userInfo Get")
+                // }
               } catch(err){
                 setError(err.message)
               } finally {
