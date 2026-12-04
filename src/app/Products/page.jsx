@@ -23,6 +23,7 @@ export default function Products() {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
             // `${baseUrl}/api/Products`
             const token = localStorage.getItem("token")
+            console.log(token)
             const response = await fetch(
                 `${baseUrl}/api/Portfolio/me_product`,
                 {
