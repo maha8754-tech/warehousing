@@ -346,7 +346,7 @@ export default function Login(){
                       // placeholder=""
                       value={loginData.password}
                       onChange={(e) => handleChange(e , "login")}
-                      pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{12,}"
+                      // pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{12,}"
                       className="bg-black/50 w-80 h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
                     />
                   </div>
