@@ -4,7 +4,7 @@ import { AlignCenter, AlignCenterHorizontal, AlignEndVertical, AlignHorizontalJu
 import { useEffect, useState } from "react"
 import Modal from "./ModalAccount"
 
-export default function Header({activePage , loginData}) {
+export default function Header({activePage}) {
     const [isOpan , setIsOpen] = useState("false")
     const [modalOpen , setModalOpen] = useState(false)
     const [tabModal , setTabModal] = useState("")
@@ -134,10 +134,12 @@ export default function Header({activePage , loginData}) {
                 </div>
                 <div onClick={() => setIsOpen(!isOpan)} className="flex items-center cursor-pointer bg-[#ebf1f5] rounded-3xl w-47 h-12 gap-x-3">
                     <img src="/warehousing/hatamTehrani.jpg" alt="profile" className="ml-2 w-10 h-10 rounded-4xl"/>
-                    <div className="grid">
-                        <h3 className="text-[15px] text-black font-bold">{loginData.userName}</h3>
-                        <span className="text-sm text-gray-400">{loginData.email}</span>
-                    </div>
+                    {me.map((u) => (
+                        <div className="grid">
+                            <h3 className="text-[15px] text-black font-bold">{u.userName}</h3>
+                            <span className="text-sm text-gray-400">{u.email}</span>
+                        </div>
+                    ))}
                     <ChevronDownCircle size={16} className="text-gray-600"/>
                 </div>
             </div>
