@@ -78,12 +78,12 @@ export default function Login(){
                 }
                 router.replace("/Home")
 
-                // const success = await login(
-                //   result.data.accessToken
-                // )
-                // if (!success) {
-                //   throw new Error("Not success userInfo Get")
-                // }
+                const success = await login(
+                  result.data.accessToken
+                )
+                if (!success) {
+                  throw new Error("Not success userInfo Get")
+                }
               } catch(err){
                 setError(err.message)
               } finally {
