@@ -62,7 +62,7 @@ export default function Login(){
                   `${baseUrl}/api/Account/login`,
                   {
                     method: "POST",
-                    credentials: "include",
+                    // credentials: "include",
                     headers: {
                       "Content-Type": "application/json"
                     },
@@ -79,7 +79,7 @@ export default function Login(){
                 router.replace("/Home")
 
                 const success = await login(
-                  result.data.accessToken
+                  result.data.Token
                 )
                 if (!success) {
                   throw new Error("Not success userInfo Get")
