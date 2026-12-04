@@ -13,7 +13,7 @@ export function AuthProvider({ children }){
     const fetchCurrentUser = async(token) => {
         try {
             const response = await fetch(
-                `$(API_URL)/api/Account/me`,
+                `${API_URL}/api/Account/me`,
                 {
                     method: "GET",
                     headers: {
