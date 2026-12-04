@@ -75,23 +75,15 @@ export default function Login(){
                   throw new Error(
                     result.message || "Login failed"
                   )
-                // } else if(response.ok){
-                //   const result = await response.json()
-                //   sessionStorage.setItem(
-                //     "accessToken",
-                //     result.data.accessToken
-                //   )
-                  
-                }
-                const success = await login(
-                  result.data.accessToken
-                )
-                if (!success) {
-                  throw new Error("Not success userInfo Get")
                 }
                 router.replace("/Home")
-                
-                
+
+                // const success = await login(
+                //   result.data.accessToken
+                // )
+                // if (!success) {
+                //   throw new Error("Not success userInfo Get")
+                // }
               } catch(err){
                 setError(err.message)
               } finally {
