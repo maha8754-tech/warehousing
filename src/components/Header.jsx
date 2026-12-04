@@ -148,9 +148,9 @@ export default function Header({activePage}) {
                 <header className="flex items-center h-15 gap-x-3.5">
                     <img src="/warehousing/hatamTehrani.jpg" alt="profile" className="ml-2 w-10 h-10 rounded-4xl"/>
                     {me.map((u) => (
-                        <div key={u.Id} className="grid">
+                        <div key={u.userId} className="grid">
                             <h3 className="text-[15px] text-black font-bold mr-10">{u.userName}</h3>
-                            <span className="text-sm text-gray-400">{u.email}</span>
+                            <span className="text-sm text-gray-400">{u.userEmail}</span>
                         </div>
                     ))}
                     
