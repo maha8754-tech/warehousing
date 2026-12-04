@@ -1,13 +1,14 @@
 "use client"
 
 import { AlignCenter, AlignCenterHorizontal, AlignEndVertical, AlignHorizontalJustifyCenter, AlignJustify, AlignStartHorizontalIcon, ArrowBigLeftDash, ArrowDown, ArrowDown01, ArrowLeftRight, Bell, Box, Boxes, BoxSelect, ChevronDown, ChevronDownCircle, ChevronLast, ChevronUpCircle, CircleQuestionMark, Home, HomeIcon, LayoutDashboard, LogIn, LogOut, Menu, MenuSquare, Search, Settings, ShieldQuestionMark, Tags, TextAlignCenter, TextAlignStart, User } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Modal from "./ModalAccount"
 
 export default function Header({activePage}) {
     const [isOpan , setIsOpen] = useState("false")
     const [modalOpen , setModalOpen] = useState(false)
     const [tabModal , setTabModal] = useState("")
+    const [me, setMe] = useState([])
     
     const titles ={
         1: "Information Profile",
@@ -15,6 +16,28 @@ export default function Header({activePage}) {
         3: "Developers & Analysor"
     }
     const [tabTitle , setTabTitle] = useState(titles)
+    const loadGetInfo = async () => {
+            try {
+                const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+    
+                const response = await fetch(
+                    `${baseUrl}/api/Account/me`)
+                if (!response.ok) {
+                    throw new Error("Error Get info")
+                }
+    
+                const data = await response.json();
+                setMe(data);
+            } catch (err) {
+                setError(err.message)
+            } finally {
+                setLoading(false)
+            }
+        }
+        useEffect(() => {
+            //eslint-disble-next-line react-hooks/set-state-in-effect
+            loadGetInfo();
+        }, []);
     return(
         // w-265
         <div className="grid grid-cols-[38%_36%_26%] w-265">
@@ -111,10 +134,12 @@ export default function Header({activePage}) {
                 </div>
                 <div onClick={() => setIsOpen(!isOpan)} className="flex items-center cursor-pointer bg-[#ebf1f5] rounded-3xl w-47 h-12 gap-x-3">
                     <img src="/warehousing/hatamTehrani.jpg" alt="profile" className="ml-2 w-10 h-10 rounded-4xl"/>
-                    <div className="grid">
-                        <h3 className="text-[15px] text-black font-bold">Mahdi rush</h3>
-                        <span className="text-sm text-gray-400">Administrator</span>
-                    </div>
+                    {me.map((u) => (
+                        <div className="grid">
+                            <h3 className="text-[15px] text-black font-bold">{u.userName}</h3>
+                            <span className="text-sm text-gray-400">{u.email}</span>
+                        </div>
+                    ))}
                     <ChevronDownCircle size={16} className="text-gray-600"/>
                 </div>
             </div>
@@ -122,10 +147,13 @@ export default function Header({activePage}) {
             <div className="flex flex-col fixed gap-y-2 bg-white w-65 h-75 right-5 top-1/8 rounded-2xl">
                 <header className="flex items-center h-15 gap-x-3.5">
                     <img src="/warehousing/hatamTehrani.jpg" alt="profile" className="ml-2 w-10 h-10 rounded-4xl"/>
-                    <div className="grid">
-                        <h3 className="text-[15px] text-black font-bold mr-10">Mahdi rush</h3>
-                        <span className="text-sm text-gray-400">mah12@gmail.com</span>
-                    </div>
+                    {me.map((u) => (
+                        <div key={u.Id} className="grid">
+                            <h3 className="text-[15px] text-black font-bold mr-10">{u.userName}</h3>
+                            <span className="text-sm text-gray-400">{u.email}</span>
+                        </div>
+                    ))}
+                    
                 </header>
                 {/* ================ seperator ===================== */}
                 <div className="w-65 border-b border-gray-200 z-50"></div>
