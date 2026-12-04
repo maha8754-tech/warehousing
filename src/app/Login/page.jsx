@@ -25,12 +25,12 @@ export default function Login(){
     const [message , setMessage] = useState()
     const [loginData , setLoginData] = useState({
       userName : "",
-      passwordHash : ""
+      password : ""
     })
     const [registerData , setRegisterData] = useState({
       userName : "",
       email : "",
-      passwordHash : ""
+      password : ""
     })
 
     const handleChange = (e , type) =>{
@@ -317,16 +317,16 @@ export default function Login(){
                 <form onSubmit={handleLogin} className="flex flex-1 flex-col -mt-12 justify-center gap-3">
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="Email" className="text-sm text-red-600">
+                    <label htmlFor="Name" className="text-sm text-red-600">
                       ایمیل
                     </label>
                     <input 
-                      type="email" 
-                      name="email"
+                      type="text" 
+                      name="userName"
                       required
                       autoComplete="email"
                       placeholder="example@gmail.com"
-                      value={loginData.email}
+                      value={loginData.userName}
                       onChange={(e) => handleChange(e , "login")}
                     //   onBlur={handleEmailBlur}
                       pattern="[a-zA-Z0-9._-]+@[a-zA-Z]+\.[a-zA-Z]{2,}"
@@ -344,7 +344,7 @@ export default function Login(){
                       required
                       // autoComplete="phone"
                       // placeholder=""
-                      value={loginData.passwordHash}
+                      value={loginData.password}
                       onChange={(e) => handleChange(e , "login")}
                       pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{12,}"
                       className="bg-black/50 w-80 h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
@@ -361,7 +361,7 @@ export default function Login(){
                   {/* </Link> */}
                     <button 
                       className="bg-amber-400 cursor-pointer hover:bg-amber-50"
-                      onClick={() => setFormLs("sign")}
+                      onClick={() => setFormLs("register")}
                     >
                      حساب کاربری ندارید؟ 
                     </button>
