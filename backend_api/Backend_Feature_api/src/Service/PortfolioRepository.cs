@@ -46,6 +46,12 @@ namespace Backend_Feature_api.src.Service
 				.CountAsync(p => p.Product.Status == "Low Stock");
 		}
 
+		/*public async Task<long> GetMainWareHouse(string userID)
+		{
+			return await _context.Portfolios.Where(p => p.AppUserID == userID)
+				.CountAsync(p => p.Product.)
+		}*/
+
 		public async Task<long> GetTotalSum(string UserID)
 		{
 			var products = await _context.Portfolios

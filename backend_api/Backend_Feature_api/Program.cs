@@ -23,8 +23,9 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins("http://localhost:3000")
                                             .AllowAnyHeader()
-                                            .AllowAnyMethod();
-    });
+                                            .AllowAnyMethod()
+                                            .AllowCredentials();
+	});
 });
 
 
@@ -71,7 +72,7 @@ builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
 	options.Password.RequireLowercase = true;
 	options.Password.RequireUppercase = true;
 	options.Password.RequireNonAlphanumeric = true;
-	options.Password.RequiredLength = 12;
+	options.Password.RequiredLength = 7;
 }).AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddRateLimiter(options =>

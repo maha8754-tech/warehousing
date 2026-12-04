@@ -1,10 +1,12 @@
 ﻿using Backend_Feature_api.src.DTO.Account_DTO;
 using Backend_Feature_api.src.@internal;
 using Backend_Feature_api.src.Model;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace Backend_Feature_api.src.Controllers
 {
@@ -71,29 +73,57 @@ namespace Backend_Feature_api.src.Controllers
 			
 		}
 		[HttpPost("login")]
-		public async Task<IActionResult> Login(LogInDTO loginDTo)
+		public async Task<IActionResult> Login([FromBody] LogInDTO loginDTo)
 		{
 			if (!ModelState.IsValid)
-				return BadRequest(ModelState.IsValid);
+				return BadRequest(ModelState);
 
-			var user = await _userManager.Users.FirstOrDefaultAsync(x => x.UserName == loginDTo.UserName.ToLower());
+			var user = await _userManager.Users
+				.FirstOrDefaultAsync(x =>
+					x.UserName == loginDTo.UserName.ToLower());
 
-			if(user == null)
+			if (user == null)
+				return Unauthorized("Invalid username");
+
+			var result = await _signInManager.CheckPasswordSignInAsync(
+				user,
+				loginDTo.password,
+				false
+			);
+
+			if (!result.Succeeded)
+				return Unauthorized("Username or password is incorrect");
+
+			return Ok(new NewUserDTO
 			{
-				return Unauthorized("Invalid UserName");
-			}
+				UserName = user.UserName,
+				Email = user.Email,
+				Token = _tokenService.CreateToken(user)
+			});
+		}
 
-			var result = await _signInManager.CheckPasswordSignInAsync(user, loginDTo.password, false);
+		[Authorize]
+		[HttpGet("me")]
+		public async Task<IActionResult> GetCurrentUser()
+		{
+			var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-			if (!result.Succeeded) return Unauthorized("Username not found and/or password is incorrect");
+			if (userId == null)
+				return Unauthorized();
 
-			return Ok(
-				new NewUserDTO
-				{
-					UserName = user.UserName,
-					Email = user.Email,
-					Token = _tokenService.CreateToken(user)
-				});
+			var user = await _userManager.FindByIdAsync(userId);
+
+			if (user == null)
+				return NotFound();
+
+			return Ok(new
+			{
+				UserId = user.Id,
+				UserName = user.UserName,
+				UserEmail = user.Email
+			});
 		}
 	}
+
+	
 }

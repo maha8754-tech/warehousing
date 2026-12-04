@@ -1,4 +1,5 @@
 ﻿using Backend_Feature_api.src.Model;
+using Microsoft.AspNetCore.Mvc;
 using warehouse.Models;
 
 namespace Backend_Feature_api.src.@internal
@@ -11,6 +12,10 @@ namespace Backend_Feature_api.src.@internal
 		Task<long> GetLowStock(string userID);
 		Task<long> GetAverageStock(string userID);
 		Task<long> GetHighStock(string userID);
-		
+		// stock by warehouse
+
+		//Task<long> GetMainWareHouse(string userID);
+
+
 	}
 }
