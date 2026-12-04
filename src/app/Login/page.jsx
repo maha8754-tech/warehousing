@@ -3,7 +3,7 @@ import { CheckCircle, HelpCircle, Home, X, XCircle } from "lucide-react";
 import Error from "next/error";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
+import { useAuth } from "@/context/AuthContext";
 import { useEffect , useState } from "react";
 
 
@@ -16,9 +16,10 @@ const imageLS = [
   "/warehousing/them6.jpg",
   "/warehousing/them7.jpg"
 ]
-
+ 
 export default function Login(){
     const router = useRouter()
+    const {login} = useAuth()
     const [formLs , setFormLs] = useState("login")
     const [loading, setLoading] = useState(false);
     const [error , setError] = useState("")
@@ -51,7 +52,7 @@ export default function Login(){
             e.preventDefault()
             setLoading(true)
             setError("")
-            setMessage("")
+            // setMessage("")
 
             try{
                 const baseUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -59,7 +60,7 @@ export default function Login(){
                   `${baseUrl}/api/Account/login`,
                   {
                     method: "POST",
-                    credentials: "include",
+                    // credentials: "include",
                     headers: {
                       "Content-Type": "application/json"
                     },
@@ -79,6 +80,12 @@ export default function Login(){
                 //     result.data.accessToken
                 //   )
                   
+                }
+                const success = await login(
+                  result.data.accessToken
+                )
+                if (!success) {
+                  throw new Error("Not success userInfo Get")
                 }
                 router.replace("/Home")
                 // const token = sessionStorage.getItem("accessToken")

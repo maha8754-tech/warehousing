@@ -1,0 +1,89 @@
+"use client"
+
+import { createContext , useContext , useState , useEffect } from "react"
+
+const AuthContext = createContext(null)
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL
+
+export function AuthProvider({ children }){
+    const [user , setUser] = useState(null)
+    const [loading , setLoading] = useState(true)
+
+    const fetchCurrentUser = async(token) => {
+        try {
+            const response = await fetch(
+                `$(API_URL)/api/Account/me`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                }
+            )
+            if (!response.ok) {
+                sessionStorage.removeItem("accessToken")
+                setUser(null)
+                return false
+            }
+            const result = await response.json()
+
+            setUser(result.data)
+
+            return true
+        } catch (error) {
+            console.error("Get user error:" , error)
+            setUser(null)
+            return false
+        }
+    }
+    useEffect(() =>{
+        const initializeAuth = async () => {
+            const token = sessionStorage.getItem("accessToken")
+
+            if (token) {
+                await fetchCurrentUser(token)
+            }
+            setLoading(false)
+        }
+        initializeAuth()
+    } , [])
+
+    const login = async (token) => {
+        sessionStorage.setItem("accessToken" , token)
+        const success = await fetchCurrentUser(token)
+        return success
+    }
+
+    const logout = () => {
+        sessionStorage.removeItem("accessToken")
+
+        setUser(null)
+    }
+
+    return(
+        <AuthContext.Provider
+            value={{
+                user,
+                loading,
+                login,
+                logout,
+                fetchCurrentUser
+            }}
+        >
+            {children}
+        </AuthContext.Provider>
+    )
+}
+
+export function useAuth() {
+    const context = useContext(AuthContext)
+
+    if (!context) {
+        throw new Error(
+            "useAuth must be used inside AuthProvider"
+        )
+    }
+    return context
+}
