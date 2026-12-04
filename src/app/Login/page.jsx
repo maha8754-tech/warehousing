@@ -47,12 +47,14 @@ export default function Login(){
         })
       }
       }
+      console.log("login data:" , loginData)
       //  Login API
       const handleLogin = async(e) =>{
             e.preventDefault()
+            console.log("login started...")
             setLoading(true)
             setError("")
-            // setMessage("")
+            setMessage("")
 
             try{
                 const baseUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -60,7 +62,7 @@ export default function Login(){
                   `${baseUrl}/api/Account/login`,
                   {
                     method: "POST",
-                    // credentials: "include",
+                    credentials: "include",
                     headers: {
                       "Content-Type": "application/json"
                     },
@@ -68,7 +70,7 @@ export default function Login(){
                   }
                 )
                 const result = await response.json()
-
+                console.log("api response :" , response.status)
                 if (!response.ok) {
                   throw new Error(
                     result.message || "Login failed"
@@ -88,23 +90,7 @@ export default function Login(){
                   throw new Error("Not success userInfo Get")
                 }
                 router.replace("/Home")
-                // const token = sessionStorage.getItem("accessToken")
-
-                // const response2 = await fetch(
-                //   `${baseUrl}/api/Account/me`,
-                //   {
-                //     headers:{
-                //       Authorization: `Bearer ${token}`
-                //     }
-                //   }
-                // )
-                // if (response2.ok) {
-                //   const result = await response2.json()
-                //   sessionStorage.setItem(
-                //   "accessToken",
-                //   result.data.accessToken
-                //   )
-                // }
+                
                 
               } catch(err){
                 setError(err.message)
@@ -237,8 +223,8 @@ export default function Login(){
   //     image: "",
   // });
     
-    const [imageFile, setImageFile] = useState('null');
-    const [imagePreview, setImagePreview] = useState('null');
+    // const [imageFile, setImageFile] = useState('null');
+    // const [imagePreview, setImagePreview] = useState('null');
   //   const [message, setMessage] = useState('');
   //   const [loading, setLoading] = useState(false);
 
@@ -376,7 +362,7 @@ export default function Login(){
                       required
                       // autoComplete="phone"
                       // placeholder=""
-                      value={loginData.password}
+                      value={loginData?.password ?? ""}
                       onChange={(e) => handleChange(e , "login")}
                       // pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{12,}"
                       className="bg-black/50 w-80 h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
