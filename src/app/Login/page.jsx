@@ -72,8 +72,33 @@ export default function Login(){
                   throw new Error(
                     result.message || "Login failed"
                   )
+                } else if(response.ok){
+                  const result = await response.json()
+                  sessionStorage.setItem(
+                    "accessToken",
+                    result.data.accessToken
+                  )
+                  router.replace("/Home")
                 }
-                router.replace("/Home")
+
+                const token = sessionStorage.getItem("accessToken")
+
+                const response2 = await fetch(
+                  `${baseUrl}/api/Account/me`,
+                  {
+                    headers:{
+                      Authorization: `Bearer ${token}`
+                    }
+                  }
+                )
+                if (response2.ok) {
+                  const result = await response2.json()
+                  sessionStorage.setItem(
+                  "accessToken",
+                  result.data.accessToken
+                  )
+                }
+                
               } catch(err){
                 setError(err.message)
               } finally {
