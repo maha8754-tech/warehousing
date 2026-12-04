@@ -22,8 +22,17 @@ export default function Products() {
         try {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
             // `${baseUrl}/api/Products`
+            const token = localStorage.getItem("token")
             const response = await fetch(
-                `${baseUrl}/api/Portfolio/me_product`)
+                `${baseUrl}/api/Portfolio/me_product`,
+                {
+                    method: "GET",
+                    headers:{
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                }
+            )
             if (!response.ok) {
                 throw new Error("Error Get Products")
             }

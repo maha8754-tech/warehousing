@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext , useContext , useState , useEffect } from "react"
+import { useRouter } from "next/navigation"
 
 const AuthContext = createContext(null)
 
@@ -23,7 +24,7 @@ export function AuthProvider({ children }){
                 }
             )
             if (!response.ok) {
-                sessionStorage.removeItem("accessToken")
+                sessionStorage.removeItem("token")
                 setUser(null)
                 return false
             }
@@ -40,7 +41,7 @@ export function AuthProvider({ children }){
     }
     useEffect(() =>{
         const initializeAuth = async () => {
-            const token = sessionStorage.getItem("accessToken")
+            const token = sessionStorage.getItem("token")
 
             if (token) {
                 await fetchCurrentUser(token)
@@ -51,15 +52,16 @@ export function AuthProvider({ children }){
     } , [])
 
     const login = async (token) => {
-        sessionStorage.setItem("accessToken" , token)
+        sessionStorage.setItem("token" , token)
         const success = await fetchCurrentUser(token)
         return success
     }
 
     const logout = () => {
-        sessionStorage.removeItem("accessToken")
+        sessionStorage.removeItem("token")
 
         setUser(null)
+        
     }
 
     return(
