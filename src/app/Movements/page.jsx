@@ -2,7 +2,8 @@
 
 import { Bell, ClosedCaption, Coins, DollarSign, Edit, Edit3, Info, LayoutDashboard, LayoutGrid, List, Package, Package2, PackagePlus, Plus, Ratio, Search, Tag, Trash, UserRoundArrowLeft, Verified, View, X, XCircle, XLineTop, XOctagon } from "lucide-react"
 import { useState, useEffect } from "react"
-
+// import { useRouter } from "next/navigation";
+// import { useAuth } from "@/context/AuthContext";
 
 export default function Movements() {
 
@@ -18,9 +19,17 @@ export default function Movements() {
     const loadGetMovements = async () => {
         try {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-
+            const token = localStorage.getItem("token")
             const response = await fetch(
-                `${baseUrl}/api/Movements`)
+                `${baseUrl}/api/Movements/my_movements`,
+                {
+                    method: "GET",
+                    headers:{
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                }
+            )
             if (!response.ok) {
                 throw new Error("Error Get Movements")
             }

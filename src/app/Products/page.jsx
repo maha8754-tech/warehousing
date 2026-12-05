@@ -448,7 +448,7 @@ export default function Products() {
                                                                             <label htmlFor="price" className="text-sm text-black">Price</label>
                                                                         </div>
                                                                         <input
-                                                                            type="number"
+                                                                            type="text"
                                                                             name="price"
                                                                             required
                                                                             placeholder="2,000,000"
