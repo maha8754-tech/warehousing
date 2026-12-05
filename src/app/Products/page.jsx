@@ -18,7 +18,12 @@ export default function Products() {
     const isLoading = term !== "" & result.term !== term
     const [error, setError] = useState("")
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    const token = localStorage.getItem("token")
+    const [token , setToken] = useState(null)
+
+    useEffect(() => {
+        const savedToken = localStorage.getItem("token")
+        setToken(savedToken)
+    } , [])
     const loadGetProducts = async () => {
         try {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -48,9 +53,13 @@ export default function Products() {
         }
     }
     useEffect(() => {
+        if (!token) {
+            setLoading(false)
+            return
+        }
         //eslint-disble-next-line react-hooks/set-state-in-effect
         loadGetProducts();
-    }, []);
+    }, [token]);
 
     const addsProduct = async () => {
         const response = await fetch(
@@ -58,7 +67,7 @@ export default function Products() {
             method: "POST",
             headers: { 
                 "Authorization": `Bearer ${token}`,
-                "content-Type": "application/json" 
+                "Content-Type": "application/json" 
             },
             body: JSON.stringify(form)
         })
@@ -77,7 +86,7 @@ export default function Products() {
             method: "PUT",
             headers: { 
                 "Authorization": `Bearer ${token}`,
-                "content-Type": "application/json" 
+                "Content-Type": "application/json" 
             },
             body: JSON.stringify(form)
         })
