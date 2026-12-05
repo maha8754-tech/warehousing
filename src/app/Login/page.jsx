@@ -333,7 +333,7 @@ export default function Login(){
                 <form onSubmit={handleLogin} className="flex flex-1 flex-col -mt-12 justify-center gap-3">
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="Name" className="text-sm text-red-600">
+                    <label htmlFor="Name" className="text-sm text-blue-300">
                       User
                     </label>
                     <input 
@@ -341,7 +341,7 @@ export default function Login(){
                       name="userName"
                       required
                       autoComplete="email"
-                      placeholder="example@gmail.com"
+                      placeholder="NextMan"
                       value={loginData.userName}
                       onChange={(e) => handleChange(e , "login")}
                     //   onBlur={handleEmailBlur}
@@ -351,7 +351,7 @@ export default function Login(){
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="Password" className="text-sm text-red-600">
+                    <label htmlFor="Password" className="text-sm text-blue-300">
                       password
                     </label>
                     <input 
@@ -359,7 +359,7 @@ export default function Login(){
                       name="password"
                       required
                       // autoComplete="phone"
-                      // placeholder=""
+                      placeholder="Admin1234@#"
                       value={loginData?.password ?? ""}
                       onChange={(e) => handleChange(e , "login")}
                       // pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{12,}"
@@ -372,14 +372,14 @@ export default function Login(){
                       disabled={loading}
                       className="w-full h-12 rounded-2xl bg-white text-black font-medium hover:bg-white/50 hover:text-red-600 cursor-pointer transition"
                     >
-                      {loading ? 'در حال ورود...' : 'ورود کاربر'}
+                      {loading ? 'Logging in...' : 'User Login'}
                     </button>
                   {/* </Link> */}
                     <button 
-                      className="bg-amber-400 cursor-pointer hover:bg-amber-50"
+                      className="h-10 bg-blue-300 text-white cursor-pointer hover:bg-white hover:text-blue-500"
                       onClick={() => setFormLs("register")}
                     >
-                     حساب کاربری ندارید؟ 
+                     Don't have an account?  
                     </button>
                 </form>
                 {/* {message && <p className="mt-10">{message}</p>} */}
