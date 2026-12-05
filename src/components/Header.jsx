@@ -22,28 +22,36 @@ export default function Header({activePage}) {
         3: "Developers & Analysor"
     }
     const [tabTitle , setTabTitle] = useState(titles)
-    // const loadGetInfo = async () => {
-    //         try {
-    //             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+    const loadGetInfo = async () => {
+            try {
+                const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+                const token = localStorage.getItem("token")
+                const response = await fetch(
+                    `${baseUrl}/api/Account/me`,
+                    {
+                    method: "GET",
+                    headers:{
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                }
+                )
+                if (!response.ok) {
+                    throw new Error("Error Get info")
+                }
     
-    //             const response = await fetch(
-    //                 `${baseUrl}/api/Account/me`)
-    //             if (!response.ok) {
-    //                 throw new Error("Error Get info")
-    //             }
-    
-    //             const data = await response.json();
-    //             setMe(data);
-    //         } catch (err) {
-    //             setError(err.message)
-    //         } finally {
-    //             setLoading(false)
-    //         }
-    //     }
-    //     useEffect(() => {
-    //         //eslint-disble-next-line react-hooks/set-state-in-effect
-    //         loadGetInfo();
-    //     }, []);
+                const data = await response.json();
+                setMe(data);
+            } catch (err) {
+                setError(err.message)
+            } finally {
+                setLoading(false)
+            }
+        }
+        useEffect(() => {
+            //eslint-disble-next-line react-hooks/set-state-in-effect
+            loadGetInfo();
+        }, []);
     return(
         // w-265
         <div className="grid grid-cols-[38%_36%_26%] w-265">
