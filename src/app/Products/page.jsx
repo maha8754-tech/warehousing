@@ -54,7 +54,7 @@ export default function Products() {
 
     const addsProduct = async () => {
         const response = await fetch(
-            `${baseUrl}/api/Products`, {
+            `${baseUrl}/api/Portfolio/me_product`, {
             method: "POST",
             headers: { 
                 "Authorization": `Bearer ${token}`,
@@ -73,7 +73,7 @@ export default function Products() {
 
     const updateProduct = async () => {
         const response = await fetch(
-            `${baseUrl}/api/Products/${editId}`, {
+            `${baseUrl}/api/Portfolio/me_product/${editId}`, {
             method: "PUT",
             headers: { 
                 "Authorization": `Bearer ${token}`,
@@ -93,7 +93,7 @@ export default function Products() {
     const deleteProduct = async (productId, productName) => {
         if (!confirm(`delete O.K ?\n\nID: ${productId}\nName: ${form.productName}`)) return;
         const response = await fetch(
-            `${baseUrl}/api/Products/${productId}`, {
+            `${baseUrl}/api/Portfolio/me_product/${productId}`, {
             method: "DELETE",
             headers: { 
                 "Authorization": `Bearer ${token}`,
