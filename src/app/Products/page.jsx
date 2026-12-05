@@ -18,11 +18,12 @@ export default function Products() {
     const isLoading = term !== "" & result.term !== term
     const [error, setError] = useState("")
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+    const token = localStorage.getItem("token")
     const loadGetProducts = async () => {
         try {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
             // `${baseUrl}/api/Products`
-            const token = localStorage.getItem("token")
+            // const token = localStorage.getItem("token")
             console.log(token)
             const response = await fetch(
                 `${baseUrl}/api/Portfolio/me_product`,
@@ -55,7 +56,10 @@ export default function Products() {
         const response = await fetch(
             `${baseUrl}/api/Products`, {
             method: "POST",
-            headers: { "content-Type": "application/json" },
+            headers: { 
+                "Authorization": `Bearer ${token}`,
+                "content-Type": "application/json" 
+            },
             body: JSON.stringify(form)
         })
         if (response.ok) {
@@ -71,7 +75,10 @@ export default function Products() {
         const response = await fetch(
             `${baseUrl}/api/Products/${editId}`, {
             method: "PUT",
-            headers: { "content-Type": "application/json" },
+            headers: { 
+                "Authorization": `Bearer ${token}`,
+                "content-Type": "application/json" 
+            },
             body: JSON.stringify(form)
         })
         if (response.ok) {
@@ -88,6 +95,10 @@ export default function Products() {
         const response = await fetch(
             `${baseUrl}/api/Products/${productId}`, {
             method: "DELETE",
+            headers: { 
+                "Authorization": `Bearer ${token}`,
+                "content-Type": "application/json" 
+            },
         })
         if (response.ok) {
             alert("deleted")
