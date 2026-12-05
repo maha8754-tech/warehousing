@@ -53,7 +53,7 @@ export function AuthProvider({ children }){
     } , [])
 
     const login = async (token) => {
-        localStorage.setItem("token", result.token)
+        localStorage.setItem("token", token)
         const success = await fetchCurrentUser(token)
         return success
     }
