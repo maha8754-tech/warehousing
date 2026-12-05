@@ -23,12 +23,13 @@ export function AuthProvider({ children }){
                     }
                 }
             )
+            const text = await response.text()
+            const result = text? JSON.parse(text):{}
             if (!response.ok) {
-                sessionStorage.removeItem("token")
+                localStorage.removeItem("token")
                 setUser(null)
                 return false
             }
-            const result = await response.json()
 
             setUser(result.data)
 
@@ -41,7 +42,7 @@ export function AuthProvider({ children }){
     }
     useEffect(() =>{
         const initializeAuth = async () => {
-            const token = sessionStorage.getItem("token")
+            const token = localStorage.getItem("token")
 
             if (token) {
                 await fetchCurrentUser(token)
@@ -52,13 +53,13 @@ export function AuthProvider({ children }){
     } , [])
 
     const login = async (token) => {
-        sessionStorage.setItem("token" , token)
+        localStorage.setItem("token", result.token)
         const success = await fetchCurrentUser(token)
         return success
     }
 
     const logout = () => {
-        sessionStorage.removeItem("token")
+        localStorage.removeItem("token")
 
         setUser(null)
         

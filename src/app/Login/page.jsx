@@ -311,11 +311,11 @@ export default function Login(){
           {/* <Link href="/" className="z-100">go to home</Link> */}
           <main className="relative z-10 min-h-screen flex items-center justify-center">
             {/* <div className="bg-red-400 w-20 h-20"> */}
-              <Link href="/">
+              {/* <Link href="/">
                 <div onMouseEnter={() => setHome(true)} onMouseLeave={() => setHome(false)} className="absolute top-12 left-98 z-100 bg-white p-2 rounded-3xl hover:cursor-pointer hover:rounded-r-none">
                   <Home className=""/>
                 </div>
-              </Link>
+              </Link> */}
               {/* {home && (
                 <div className="absolute block text-center top-12 left-107 w-35 h-10 z-100 bg-white p-2 rounded-r-3xl cursor-pointer">
                 <span className="text-md">صفحه اصلی</span>
@@ -326,13 +326,15 @@ export default function Login(){
             {/* form */}
             {formLs === "login" &&(
               <div className="flex flex-col mt-15 items-center w-full max-w-xl h-130 rounded-2xl bg-white/20 p-8 shadow-xl backdrop-blur-md">
-                
+                <div className="flex -mt-22 items-center justify-center bg-blue-300 w-30 h-30 rounded-full">
+                  <h1 className=" flex text-2xl text-center text-blue-800">Stock Pro</h1>
+                </div>
                 {/* onSubmit={handleLogin} */}
                 <form onSubmit={handleLogin} className="flex flex-1 flex-col -mt-12 justify-center gap-3">
 
                   <div className="flex flex-col gap-2">
                     <label htmlFor="Name" className="text-sm text-red-600">
-                      ایمیل
+                      User
                     </label>
                     <input 
                       type="text" 
@@ -350,7 +352,7 @@ export default function Login(){
 
                   <div className="flex flex-col gap-2">
                     <label htmlFor="Password" className="text-sm text-red-600">
-                      رمز عبور
+                      password
                     </label>
                     <input 
                       type="password" 
@@ -395,8 +397,8 @@ export default function Login(){
             {/* ثثثثثثثثثثبت نامممممممممممممممممممممممم */}
             {formLs === "register" &&(
               <div className="flex flex-col mt-15 items-center w-full max-w-xl h-130 rounded-2xl bg-white/20 p-8 shadow-xl backdrop-blur-sm">
-                <div className="flex -mt-22 items-center justify-center bg-purple-300 w-30 h-30 rounded-full">
-                  <h1 className=" flex text-2xl text-center">CRWEB</h1>
+                <div className="flex -mt-22 items-center justify-center bg-blue-300 w-30 h-30 rounded-full">
+                  <h1 className=" flex text-2xl text-center text-blue-800">Stock Pro</h1>
                 </div>
                 {/* onSubmit={handleSubmit} */}
                 <form onSubmit={handleRegister} className="flex flex-col w-143 items-center-safe mt-15 justify-center gap-3">
