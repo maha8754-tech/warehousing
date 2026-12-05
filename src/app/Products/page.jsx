@@ -63,7 +63,7 @@ export default function Products() {
 
     const addsProduct = async () => {
         const response = await fetch(
-            `${baseUrl}/api/Portfolio/me_product`, {
+            `${baseUrl}/api/Products`, {
             method: "POST",
             headers: { 
                 "Authorization": `Bearer ${token}`,
