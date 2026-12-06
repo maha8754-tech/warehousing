@@ -92,7 +92,7 @@ export default function StockByWarehouse({  viewAllHref = "/Movements" }) {
               <div className="mb-1.5 flex items-baseline justify-between tabular-nums">
 
                 <span className="text-sm font-medium text-slate-900">
-                  {warehouse?.productCount?.toLocaleString("en-US")}
+                  {warehouse?.productCount?.toLocalString("en-US")}
                 </span>
 
                 <span className="text-xs text-slate-500">
