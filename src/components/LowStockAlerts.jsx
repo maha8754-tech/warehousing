@@ -18,9 +18,17 @@ export default function LowStockAlerts({ viewAllHref = `${baseQuery}/api/Product
   const loadGetProducts = async () => {
       try {
           const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-
+          const token = localStorage.getItem("token")
           const response = await fetch(
-              `${baseUrl}/api/Products?Status=Low%20Stock`)
+              `${baseUrl}/api/Portfolio/low_stock`,
+              {
+                  method: "GET",
+                  headers:{
+                      "Authorization": `Bearer ${token}`,
+                      "Content-Type": "application/json"
+                  }
+              }
+            )
           if (!response.ok) {
               throw new Error("Error Get Products")
           }

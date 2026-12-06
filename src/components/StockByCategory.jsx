@@ -19,9 +19,17 @@ export default function StockByCategory({ categories = CATEGORIES }) {
   const loadGetCategory = async () => {
       try {
           const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-
+          const token = localStorage.getItem("token")
           const response = await fetch(
-              `${baseUrl}/api/Category`)
+              `${baseUrl}/api/Portfolio/stock_category`,
+              {
+                  method: "GET",
+                  headers:{
+                      "Authorization": `Bearer ${token}`,
+                      "Content-Type": "application/json"
+                  }
+              }
+            )
           if (!response.ok) {
               throw new Error("Error Get category")
           }

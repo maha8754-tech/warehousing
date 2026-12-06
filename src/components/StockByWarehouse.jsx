@@ -21,9 +21,17 @@ export default function StockByWarehouse({ warehouses = WAREHOUSES, viewAllHref 
     const loadGetWarehouse = async () => {
         try {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-  
+            const token = localStorage.getItem("token")
             const response = await fetch(
-                `${baseUrl}/api/Warehouse`)
+                `${baseUrl}/api/Portfolio/Warehouse`,
+                {
+                  method: "GET",
+                  headers:{
+                      "Authorization": `Bearer ${token}`,
+                      "Content-Type": "application/json"
+                  }
+              }
+              )
             if (!response.ok) {
                 throw new Error("Error Get Warehouse")
             }
