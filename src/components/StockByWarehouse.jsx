@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Package, Warehouse } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const WAREHOUSES = [
-  { id: "main", name: "Main Warehouse", quantity: 546, icon: Warehouse, iconClass: "bg-blue-50 text-blue-600", barClass: "bg-blue-500" },
-  { id: "east", name: "East Warehouse", quantity: 8320, icon: Warehouse, iconClass: "bg-teal-50 text-teal-600", barClass: "bg-teal-500" },
-  { id: "west", name: "West Warehouse", quantity: 5550, icon: Warehouse, iconClass: "bg-violet-50 text-violet-600", barClass: "bg-violet-500" },
-];
+// const WAREHOUSES = [
+//   { id: "main", name: "Main Warehouse", quantity: 546, icon: Warehouse, iconClass: "bg-blue-50 text-blue-600", barClass: "bg-blue-500" },
+//   { id: "east", name: "East Warehouse", quantity: 8320, icon: Warehouse, iconClass: "bg-teal-50 text-teal-600", barClass: "bg-teal-500" },
+//   { id: "west", name: "West Warehouse", quantity: 5550, icon: Warehouse, iconClass: "bg-violet-50 text-violet-600", barClass: "bg-violet-500" },
+// ];
 // warehouses = WAREHOUSES,
 export default function StockByWarehouse({  viewAllHref = "/Movements" }) {
 
@@ -92,7 +92,7 @@ export default function StockByWarehouse({  viewAllHref = "/Movements" }) {
               <div className="mb-1.5 flex items-baseline justify-between tabular-nums">
 
                 <span className="text-sm font-medium text-slate-900">
-                  {warehouse?.productCount?.toLocalString("en-US")}
+                  {warehouse?.productCount}
                 </span>
 
                 <span className="text-xs text-slate-500">
