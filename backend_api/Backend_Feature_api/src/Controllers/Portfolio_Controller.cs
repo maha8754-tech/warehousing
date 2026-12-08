@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Formatters.Xml;
+using System.Security.Claims;
 using warehouse.Models;
 
 namespace Backend_Feature_api.src.Controllers
@@ -30,7 +31,8 @@ namespace Backend_Feature_api.src.Controllers
 
 		// GET: api/Portfolio
 		// Get products belonging to the current user
-		[HttpGet]
+		#region unused_code
+		/*[HttpGet]
 		[Authorize]
 		public async Task<IActionResult> GetUserPortfolio()
 		{
@@ -154,6 +156,72 @@ namespace Backend_Feature_api.src.Controllers
 			{
 				AverageStocks = averageStocks
 			});
+		}*/
+		#endregion
+
+		[Authorize]
+		[HttpGet("me_product")]
+		public async Task<IActionResult> GetMeProducts()
+		{
+			var userId = User.FindFirstValue(
+				ClaimTypes.NameIdentifier
+			);
+
+			if (string.IsNullOrEmpty(userId))
+				return Unauthorized();
+
+			var appUser = await _userManager.FindByIdAsync(userId);
+
+			if (appUser == null)
+				return Unauthorized();
+
+			var products = await _portfolioRepo.GetUserPortfolio(appUser);
+
+			return Ok(products);
+		}
+
+		[HttpGet("low_stock")]
+		public async Task<IActionResult> GetLowStockProducts()
+		{
+			var userID = User.FindFirstValue(
+				ClaimTypes.NameIdentifier);
+
+			if (string.IsNullOrEmpty(userID))
+				return Unauthorized();
+
+			var products = await _portfolioRepo
+				.GetLowStockProducts(userID);
+
+			return Ok(products);
+		}
+
+		[HttpGet("warehouse")]
+		public async Task<IActionResult> GetStockByWarehouse()
+		{
+			var userID = User.FindFirstValue(
+				ClaimTypes.NameIdentifier);
+
+			if (string.IsNullOrEmpty(userID))
+				return Unauthorized();
+
+			var result = await _portfolioRepo.GetStockByWarehouse(userID);
+
+			return Ok(result);
+		}
+
+		[HttpGet("stock_category")]
+		[Authorize]
+		public async Task<IActionResult> GetStockByCategory()
+		{
+			var userID = User.FindFirstValue(
+				ClaimTypes.NameIdentifier);
+
+			if (string.IsNullOrEmpty(userID))
+				return Unauthorized();
+
+			var result = await _portfolioRepo.GetStockByCategory(userID);
+
+			return Ok(result);
 		}
 	}
 }

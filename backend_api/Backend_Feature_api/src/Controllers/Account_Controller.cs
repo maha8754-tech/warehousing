@@ -1,6 +1,7 @@
 ﻿using Backend_Feature_api.src.DTO.Account_DTO;
 using Backend_Feature_api.src.@internal;
 using Backend_Feature_api.src.Model;
+using Backend_Feature_api.Util;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.Data;
@@ -73,6 +74,7 @@ namespace Backend_Feature_api.src.Controllers
 			
 		}
 		[HttpPost("login")]
+		[AllowAnonymous]
 		public async Task<IActionResult> Login([FromBody] LogInDTO loginDTo)
 		{
 			if (!ModelState.IsValid)
@@ -106,7 +108,7 @@ namespace Backend_Feature_api.src.Controllers
 		[HttpGet("me")]
 		public async Task<IActionResult> GetCurrentUser()
 		{
-			var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+			var userId = User.GetUserId();
 
 			if (userId == null)
 				return Unauthorized();

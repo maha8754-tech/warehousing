@@ -7,7 +7,11 @@ using Backend_Feature_api.src.Mapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 using warehouse.Models;
+using Backend_Feature_api.src.Model;
+using Backend_Feature_api.src.@internal;
 
 namespace Backend_Feature_api.src.Controllers
 {
@@ -17,9 +21,14 @@ namespace Backend_Feature_api.src.Controllers
     public class Product_Controller : ControllerBase
     {
         private readonly IProductRepository _productRepo;
-        public Product_Controller(IProductRepository productRepo)
+		private readonly IPortfolioRepository _portfolioRepo;
+		private readonly UserManager<AppUser> _userManager;
+		public Product_Controller(IProductRepository productRepo,
+            UserManager<AppUser> userManager,IPortfolioRepository portfolioRepo)
         {
             _productRepo = productRepo;
+            _userManager = userManager;
+            _portfolioRepo = portfolioRepo;
         }
 
         [HttpGet]
@@ -50,48 +59,85 @@ namespace Backend_Feature_api.src.Controllers
             return Ok(Product);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateProductDTO productDTO)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState.IsValid);
+		[HttpPost]
+		[Authorize]
+		public async Task<IActionResult> Create([FromBody] CreateProductDTO productDTO)
+		{
+			if (!ModelState.IsValid)
+				return BadRequest(ModelState);
 
-            await _productRepo.CreateAsync(productDTO);
+			var userId = User.FindFirstValue(
+				ClaimTypes.NameIdentifier
+			);
 
-            return CreatedAtAction(nameof(GetById), new { id = productDTO.ProductId}, productDTO);
-        }
+			if (string.IsNullOrEmpty(userId))
+				return Unauthorized();
 
-        [HttpPut("{id:int}")]
-        public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdateProductDTO UpdateProductDTO)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState.IsValid);
+			var appUser = await _userManager.FindByIdAsync(userId);
 
-            var new_product = await _productRepo.UpdateAsync(id,UpdateProductDTO);
+			if (appUser == null)
+				return Unauthorized();
 
-            if (new_product == null)
-            {
-                return NotFound();
-            }
+			var product = await _productRepo.CreateAsync(
+				productDTO,
+				appUser.Id
+			);
 
-            return Ok(new_product);
-        }
+			return CreatedAtAction(
+				nameof(GetById),
+				new { id = product.ProductId },
+				product
+			);
+		}
 
-        [HttpDelete("{id:int}")]
-        public async Task<IActionResult> Delete([FromRoute] int id)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState.IsValid);
+		[Authorize]
+		[HttpPut("{id}")]
+		public async Task<IActionResult> UpdateProduct(
+	int id,
+	UpdateProductDTO productDTO)
+		{
+			var userId = User.FindFirstValue(
+				ClaimTypes.NameIdentifier);
 
-            var product = await _productRepo.DeleteAsync(id);
+			if (userId == null)
+				return Unauthorized();
 
-            if(product == null)
-            {
-                return NotFound();
-            }
+			try
+			{
+				var product = await _productRepo.UpdateAsync(
+					id, productDTO, userId);
 
-            return NoContent();
-        }
+				if (product == null)
+					return NotFound("Product not found in your portfolio.");
 
-    }
+				return Ok(product);
+			}
+			catch (InvalidOperationException ex)
+			{
+				return BadRequest(ex.Message);
+			}
+		}
+
+		[Authorize]
+		[HttpDelete("{id}")]
+		public async Task<IActionResult> DeleteProduct(int id)
+		{
+			var userId = User.FindFirstValue(
+				ClaimTypes.NameIdentifier);
+
+			if (userId == null)
+				return Unauthorized();
+
+			var product = await _productRepo.DeleteAsync(id, userId);
+
+			if (product == null)
+				return NotFound("Product not found in your portfolio.");
+
+			return Ok(new
+			{
+				message = "Product deleted successfully."
+			});
+		}
+
+	}
 }

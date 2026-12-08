@@ -95,9 +95,15 @@ namespace Backend_Feature_api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Movementid"));
 
+                    b.Property<string>("AppUserID")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Datetime")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ProductId")
+                        .HasColumnType("int");
 
                     b.Property<string>("ProductName")
                         .IsRequired()
@@ -115,6 +121,10 @@ namespace Backend_Feature_api.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Movementid");
+
+                    b.HasIndex("AppUserID");
+
+                    b.HasIndex("ProductId");
 
                     b.ToTable("movements");
                 });
@@ -163,13 +173,13 @@ namespace Backend_Feature_api.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "a4d32d4b-069c-47c6-b0fa-eef17daad7c8",
+                            Id = "e5e2d2da-5736-4fda-bae7-b44894507c50",
                             Name = "admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "9bed60a1-7060-4489-b6e0-379bc4f821d2",
+                            Id = "f7a742a9-877e-421d-b65b-40e50dad1603",
                             Name = "user",
                             NormalizedName = "USER"
                         });
@@ -321,6 +331,23 @@ namespace Backend_Feature_api.Migrations
                         .IsUnique();
 
                     b.ToTable("product");
+                });
+
+            modelBuilder.Entity("Backend_Feature_api.src.Model.Movement", b =>
+                {
+                    b.HasOne("Backend_Feature_api.src.Model.AppUser", "AppUser")
+                        .WithMany()
+                        .HasForeignKey("AppUserID")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("warehouse.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Backend_Feature_api.src.Model.Portfolio", b =>
