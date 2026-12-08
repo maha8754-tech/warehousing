@@ -89,123 +89,128 @@ export default function Modal({modalOpen , setModalOpen , tabModal , setTabModal
                                 </div>
                             )}
                             {tabModal === "Setting" && (
-                                <div className="b h-full">
-                                    <div>
-                                        <form className="flex flex-col w-143 items-center-safe mt-15 justify-center gap-3">
-                  <div className="grid grid-cols-2 gap-2 w-full">
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="Name" className="text-sm text-red-600">
-                        نام و نام خانوادگی
-                      </label>
-                      <input 
-                        type="text" 
-                        name="fullName"
-                        required
-                        autoComplete="name"
-                        placeholder="علی مرتضوی"
-                        // value={formData.userName}
-                        // onChange={handleChange}
-                        // pattern="09[0-9]{9}"
-                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
-                      />
-                    </div>
+                                <div className="grid place-items-center h-80">
+                                    
+                                        <form className="flex flex-col w-143 items-center-safe justify-center gap-3">
+                                            <div className="grid grid-cols-2 gap-2 w-full">
+                                            <div className="flex flex-col gap-2">
+                                            <label htmlFor="Name" className="text-sm text-blue-500">
+                                                UserName
+                                            </label>
+                                            <input 
+                                                type="text" 
+                                                name="fullName"
+                                                required
+                                                autoComplete="name"
+                                                placeholder="mantunio"
+                                                // value={formData.userName}
+                                                // onChange={handleChange}
+                                                // pattern="09[0-9]{9}"
+                                                className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                                            />
+                                            </div>
 
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="Email" className="text-sm text-red-600">
-                        ایمیل
-                      </label>
-                      <input 
-                        type="email" 
-                        name="email"
-                        required
-                        autoComplete="email"
-                        placeholder="example@gmail.com"
-                        // value={formData.email}
-                        // onChange={handleChange}
-                        pattern="[a-zA-Z0-9._-]+@[a-zA-Z]+\.[a-zA-Z]{2,}"
-                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
-                      />
-                    </div>
+                                            <div className="flex flex-col gap-2">
+                                            <label htmlFor="Email" className="text-sm text-blue-500">
+                                                Email
+                                            </label>
+                                            <input 
+                                                type="email" 
+                                                name="email"
+                                                required
+                                                autoComplete="email"
+                                                placeholder="example@gmail.com"
+                                                // value={formData.email}
+                                                // onChange={handleChange}
+                                                pattern="[a-zA-Z0-9._-]+@[a-zA-Z]+\.[a-zA-Z]{2,}"
+                                                className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                                            />
+                                            </div>
 
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="Password" className="text-sm text-red-600">
-                        رمز عبور
-                      </label>
-                      <input 
-                        type="password" 
-                        name="password"
-                        required
-                        // autoComplete="phone"
-                        // placeholder=""
-                        // value={formData.passwordHash}
-                        // onChange={handleChange}
-                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{8,}"
-                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
-                      />
-                    </div>
+                                            <div className="flex flex-col gap-2">
+                                            <label htmlFor="Password" className="text-sm text-blue-500">
+                                                password
+                                            </label>
+                                            <input 
+                                                type="password" 
+                                                name="password"
+                                                required
+                                                // autoComplete="phone"
+                                                // placeholder=""
+                                                // value={formData.passwordHash}
+                                                // onChange={handleChange}
+                                                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{8,}"
+                                                className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                                            />
+                                            </div>
 
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="phone" className="text-sm text-red-600">
-                        موبایل
-                      </label>
-                      <input 
-                        type="tel"
-                        name="mobile"
-                        required
-                        autoComplete="phone"
-                        placeholder="09xxxxxxxxx"
-                        // value={formData.phoneNumber}
-                        // onChange={handleChange}
-                        pattern="09[0-9]{9}"
-                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
-                      />
-                    </div>
+                                            <div className="flex flex-col gap-2">
+                                            <label htmlFor="phone" className="text-sm text-blue-500">
+                                                Mobile
+                                            </label>
+                                            <input 
+                                                type="tel"
+                                                name="mobile"
+                                                required
+                                                autoComplete="phone"
+                                                placeholder="09xxxxxxxxx"
+                                                // value={formData.phoneNumber}
+                                                // onChange={handleChange}
+                                                pattern="09[0-9]{9}"
+                                                className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                                            />
+                                            </div>
 
-                    
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="image" className="text-sm text-red-600">
-                        پروفایل
-                      </label>
-                      <input 
-                        type="file"
-                        // name="mobile"
-                        accept="image/*"
-                        required
-                        // autoComplete="phone"
-                        // placeholder="09xxxxxxxxx"
-                        // value={formData.mobile}
-                        // onChange={handleImageChange}
-                        // pattern="09[0-9]{9}"
-                        className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
-                      />
-                    </div>
-                    </div>
-                    </form>
-                             </div>
-                                </div>
+                                            
+                                            <div className="flex flex-col gap-2">
+                                            <label htmlFor="image" className="text-sm text-blue-500">
+                                                Img-Profile
+                                            </label>
+                                            <input 
+                                                type="file"
+                                                // name="mobile"
+                                                accept="image/*"
+                                                required
+                                                // autoComplete="phone"
+                                                // placeholder="09xxxxxxxxx"
+                                                // value={formData.mobile}
+                                                // onChange={handleImageChange}
+                                                // pattern="09[0-9]{9}"
+                                                className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
+                                            />
+                                            </div>
+                                            </div>
+                                        </form>
+                                    </div>
                             )}
                             {tabModal === "About" && (
                                 <div className=" h-full">
                                     <div className="grid grid-rows-3 gap-y-10 justify-center mt-6">
                                         <div className="flex gap-x-5">
-                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15 rounded-4xl"/>
+                                            <img src="/warehousing/Next.jpg" alt="" className="w-15 h-15 rounded-4xl"/>
                                             <div className="grid font-bold">
-                                                <span className="text-blue-500">Mahdi Rush : @Rush</span>
-                                                <p className="text-green-500">ProjectManager & Front-End Develoer</p>
+                                                <a href="https://github.com/trello962-redux">
+                                                    <span className="text-blue-500">Mahdi Rush</span>
+                                                    <p className="text-green-500">ProjectManager & Front-End Develoer</p>
+                                                </a>
                                             </div>
                                         </div>
                                         <div className="flex gap-x-5">
-                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15 rounded-4xl"/>
+                                            <img src="/warehousing/mantunio.jpg" alt="" className="w-15 h-15 rounded-4xl"/>
                                             <div className="grid font-bold">
-                                                <span className="text-blue-500">Mahdi Norozi : @MahdiNO</span>
-                                                <p className="text-green-500">Back-End Develoer & DB Admin(DBA)</p>
+                                                <a href="https://github.com/mantounio">
+                                                    <span className="text-blue-500">Mahdi Norozi </span>
+                                                    <p className="text-green-500">Back-End Develoer & DB Admin(DBA)</p>
+                                                </a>
                                             </div>
                                         </div>
                                         <div className="flex gap-x-5">
-                                            <img src="/warehousing/hatamTehrani.jpg" alt="" className="w-15 h-15 rounded-4xl"/>
+                                            <img src="/warehousing/farzad.png" alt="" className="w-15 h-15 rounded-4xl"/>
                                             <div className="grid font-bold ">
-                                                <span className="text-blue-500">Farzad JebeliNezhad : @Farzad</span>
-                                                <p className="text-green-500">Diagram Designer & Analyst</p>
+                                                <a href="https://github.com/fjebelinezhad-prog">
+                                                    <span className="text-blue-500">Farzad JebeliNezhad</span>
+                                                    <p className="text-green-500">Diagram Designer & Analyst</p>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>

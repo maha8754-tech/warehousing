@@ -496,7 +496,7 @@ export default function Products() {
                         ))}
 
                         {/* Record #2 */}
-                        <tr className="grid grid-cols-[10%_20%_12%_15%_12%_12%_15%_3%] border-b border-gray-800 mt-1">
+                        {/* <tr className="grid grid-cols-[10%_20%_12%_15%_12%_12%_15%_3%] border-b border-gray-800 mt-1">
                             <td className="pl-5">
                                 <div className="">
                                     <span className="text-black">2</span>
@@ -533,7 +533,7 @@ export default function Products() {
                                     </div>
                                 )}
                             </td>
-                        </tr>
+                        </tr> */}
                         {/* Record #3 */}
                         {/* <tr className="grid grid-cols-[10%_20%_12%_15%_12%_12%_15%_3%] border-b border-gray-800 mt-1">
                                 <td className="pl-5">

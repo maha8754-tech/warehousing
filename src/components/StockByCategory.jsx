@@ -90,7 +90,7 @@ export default function StockByCategory() {
                 </h3>
 
                 <p className="mt-1 text-sm font-semibold tabular-nums text-slate-900">
-                  {category?.productCount?.toLocaleString("en-US")}
+                  {category?.productCount}
                 </p>
 
                 <p className="mt-0.5 text-xs tabular-nums text-slate-500">
