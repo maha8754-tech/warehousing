@@ -220,7 +220,7 @@ export default function Login(){
   // });
     
     // const [imageFile, setImageFile] = useState('null');
-    // const [imagePreview, setImagePreview] = useState('null');
+    const [imagePreview, setImagePreview] = useState('null');
   //   const [message, setMessage] = useState('');
   //   const [loading, setLoading] = useState(false);
 
@@ -405,14 +405,14 @@ export default function Login(){
                   <div className="grid grid-cols-2 gap-2 w-full">
                     <div className="flex flex-col gap-2">
                       <label htmlFor="Name" className="text-sm text-red-600">
-                        نام و نام خانوادگی
+                          UserName 
                       </label>
                       <input 
                         type="text" 
                         name="userName"
                         required
                         autoComplete="name"
-                        placeholder="علی مرتضوی"
+                        placeholder="AliMortazavi"
                         value={registerData.userName}
                         onChange={(e) => handleChange(e , "register")}
                         // pattern="09[0-9]{9}"
@@ -422,7 +422,7 @@ export default function Login(){
 
                     <div className="flex flex-col gap-2">
                       <label htmlFor="Email" className="text-sm text-red-600">
-                        ایمیل
+                        Email
                       </label>
                       <input 
                         type="email" 
@@ -439,7 +439,7 @@ export default function Login(){
 
                     <div className="flex flex-col gap-2">
                       <label htmlFor="Password" className="text-sm text-red-600">
-                        رمز عبور
+                         password
                       </label>
                       <input 
                         type="password" 
@@ -447,7 +447,7 @@ export default function Login(){
                         required
                         // autoComplete="phone"
                         // placeholder=""
-                        value={registerData.passwordHash}
+                        value={registerData.password}
                         onChange={(e) => handleChange(e , "register")}
                         pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{8,}"
                         className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
@@ -456,7 +456,7 @@ export default function Login(){
 
                     <div className="flex flex-col gap-2">
                       <label htmlFor="phone" className="text-sm text-red-600">
-                        موبایل
+                        Mobile
                       </label>
                       <input 
                         type="tel"
@@ -474,7 +474,7 @@ export default function Login(){
                     
                     <div className="flex flex-col gap-2">
                       <label htmlFor="image" className="text-sm text-red-600">
-                        پروفایل
+                        Img-Profile
                       </label>
                       <input 
                         type="file"
@@ -490,15 +490,15 @@ export default function Login(){
                       />
                     </div>
 
-                    {/* {imagePreview && (
+                    {imagePreview && (
                       <div>
                         <img 
                           src={imagePreview} 
-                          alt="پیش نمایش" 
+                          alt="Preview" 
                           className="w-25 h-25 object-cover rounded-lg"
                         />
                       </div>
-                    )} */}
+                    )}
 
                   </div>
                   {/* <Link href="/"> */}
@@ -508,14 +508,14 @@ export default function Login(){
                       disabled={loading}
                       className="w-full h-12 rounded-2xl bg-white text-black font-medium hover:bg-white/50 hover:text-red-600 cursor-pointer transition"
                     >
-                      {loading ? 'در حال ارسال به سرور...' : 'ثبت نام کاربر'}
+                      {loading ? 'در حال ارسال به سرور...' : 'Sing in user'}
                     </button>
                   {/* </Link> */}
                     <button 
                       className="bg-amber-400 cursor-pointer hover:bg-amber-50"
                       onClick={() => setFormLs("login")}
                     >
-                     ورود به حساب کاربری
+                      have a Account Login.
                     </button>
                   </div>
                 </form>
