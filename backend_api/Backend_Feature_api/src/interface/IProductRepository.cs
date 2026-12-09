@@ -10,10 +10,10 @@ namespace Backend_Feature_api.src.@interface
     {
         Task<List<Product>> GetAllAsync(ProductQueryObject query);
         Task<Product?> GetByIdAsync(int id);
-        Task<Product> CreateAsync(CreateProductDTO productDTO);
-        Task<Product> UpdateAsync(int id,UpdateProductDTO productDTO);
-        Task<Product> DeleteAsync(int id);
-        Task<bool> Exist(int id);
+		Task<Product> CreateAsync(CreateProductDTO productDTO, string userId);
+		Task<Product?> UpdateAsync(int id, UpdateProductDTO productDTO, string userId);
+		Task<Product?> DeleteAsync(int id, string userId);
+		Task<bool> Exist(int id);
         Task<Product?> GetByName(string productName);
-    }
+	}
 }

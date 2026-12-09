@@ -23,14 +23,20 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins("http://localhost:3000")
                                             .AllowAnyHeader()
-                                            .AllowAnyMethod();
+                                            .AllowAnyMethod()
+                                            .AllowCredentials();
     });
 });
 
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+	.AddJsonOptions(options =>
+	{
+		options.JsonSerializerOptions.ReferenceHandler =
+			System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+	});
 
 builder.Services.AddSwaggerGen(option =>
 {
@@ -71,7 +77,7 @@ builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
 	options.Password.RequireLowercase = true;
 	options.Password.RequireUppercase = true;
 	options.Password.RequireNonAlphanumeric = true;
-	options.Password.RequiredLength = 12;
+	options.Password.RequiredLength = 7;
 }).AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddRateLimiter(options =>

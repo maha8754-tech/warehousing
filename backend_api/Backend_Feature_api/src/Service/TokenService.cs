@@ -21,7 +21,8 @@ namespace Backend_Feature_api.src.Service
 			List<Claim> claims = new()
 			{
 				new Claim(JwtRegisteredClaimNames.Email,user.Email),
-				new Claim(JwtRegisteredClaimNames.GivenName,user.UserName)
+				new Claim(JwtRegisteredClaimNames.GivenName,user.UserName),
+				new Claim(JwtRegisteredClaimNames.NameId,user.Id)
 			};
 
 			var cred = new SigningCredentials(_key, SecurityAlgorithms.HmacSha512Signature);
