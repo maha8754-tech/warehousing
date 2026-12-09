@@ -3,12 +3,18 @@
 import { AlignCenter, AlignCenterHorizontal, AlignEndVertical, AlignHorizontalJustifyCenter, AlignJustify, AlignStartHorizontalIcon, ArrowBigLeftDash, ArrowDown, ArrowDown01, ArrowLeftRight, Bell, Box, Boxes, BoxSelect, ChevronDown, ChevronDownCircle, ChevronLast, ChevronUpCircle, CircleQuestionMark, Home, HomeIcon, LayoutDashboard, LogIn, LogOut, Menu, MenuSquare, Search, Settings, ShieldQuestionMark, Tags, TextAlignCenter, TextAlignStart, User } from "lucide-react"
 import { useEffect, useState } from "react"
 import Modal from "./ModalAccount"
+import { useAuth } from "@/context/AuthContext"
 
 export default function Header({activePage}) {
     const [isOpan , setIsOpen] = useState("false")
     const [modalOpen , setModalOpen] = useState(false)
     const [tabModal , setTabModal] = useState("")
     const [me, setMe] = useState([])
+    const {user , loading , logout} = useAuth()
+
+    // if (loading) {
+    //     return<header>relode...</header>
+    // }
     
     const titles ={
         1: "Information Profile",
@@ -19,9 +25,17 @@ export default function Header({activePage}) {
     const loadGetInfo = async () => {
             try {
                 const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    
+                const token = localStorage.getItem("token")
                 const response = await fetch(
-                    `${baseUrl}/api/Account/me`)
+                    `${baseUrl}/api/Account/me`,
+                    {
+                    method: "GET",
+                    headers:{
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                }
+                )
                 if (!response.ok) {
                     throw new Error("Error Get info")
                 }
@@ -134,12 +148,13 @@ export default function Header({activePage}) {
                 </div>
                 <div onClick={() => setIsOpen(!isOpan)} className="flex items-center cursor-pointer bg-[#ebf1f5] rounded-3xl w-47 h-12 gap-x-3">
                     <img src="/warehousing/hatamTehrani.jpg" alt="profile" className="ml-2 w-10 h-10 rounded-4xl"/>
-                    {me.map((u) => (
+                    {/* {me.map((u) => ( */}
                         <div className="grid">
-                            <h3 className="text-[15px] text-black font-bold">{u.userName}</h3>
-                            <span className="text-sm text-gray-400">{u.email}</span>
+                            <h3 className="text-[15px] text-black font-bold">{user?.userName || "DefaultUser"}</h3>
+                            {/* {me?.userEmail?.userEmail} */}
+                            <span className="text-sm text-gray-400">{user?.userEmail || "Default@gamil.com"}</span>
                         </div>
-                    ))}
+                    {/* ))} */}
                     <ChevronDownCircle size={16} className="text-gray-600"/>
                 </div>
             </div>
@@ -148,9 +163,9 @@ export default function Header({activePage}) {
                 <header className="flex items-center h-15 gap-x-3.5">
                     <img src="/warehousing/hatamTehrani.jpg" alt="profile" className="ml-2 w-10 h-10 rounded-4xl"/>
                     {me.map((u) => (
-                        <div key={u.Id} className="grid">
+                        <div key={u.userId} className="grid">
                             <h3 className="text-[15px] text-black font-bold mr-10">{u.userName}</h3>
-                            <span className="text-sm text-gray-400">{u.email}</span>
+                            <span className="text-sm text-gray-400">{u.userEmail}</span>
                         </div>
                     ))}
                     
@@ -186,7 +201,7 @@ export default function Header({activePage}) {
                 <div className="w-65 border-b border-gray-200"></div>
                 <footer className="flex items-center">
                     <ul className="grid place-items-center-safe ml-3 h-10 bg-red-600/35 w-60 rounded-lg text-white/60 hover:bg-red-500 hover:text-white cursor-pointer">
-                        <li className="flex text-white/60 gap-x-4">
+                        <li onClick={logout} className="flex text-white/60 gap-x-4">
                             <LogOut className="text-white/60"/>
                             Log Out
                         </li>

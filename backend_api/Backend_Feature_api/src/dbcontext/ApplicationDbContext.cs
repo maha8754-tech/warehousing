@@ -49,7 +49,19 @@ namespace Backend_Feature_api.src.dbcontext
                    .HasOne(p => p.Product)
                    .WithMany(p => p.Portfolios)
                    .HasForeignKey(p => p.ProductId);
-        }
+
+			modelBuilder.Entity<Movement>()
+	               .HasOne(m => m.Product)
+	               .WithMany()
+	               .HasForeignKey(m => m.ProductId)
+	               .OnDelete(DeleteBehavior.SetNull);
+
+			modelBuilder.Entity<Movement>()
+				.HasOne(m => m.AppUser)
+				.WithMany()
+				.HasForeignKey(m => m.AppUserID)
+				.OnDelete(DeleteBehavior.Restrict);
+		}
         public DbSet<Product> product { get; set; }
         public DbSet<Movement> movements { get; set; }
         public DbSet<Portfolio> Portfolios { get; set; }

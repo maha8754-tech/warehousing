@@ -6,7 +6,8 @@ namespace Backend_Feature_api.src.@interface
     public interface IMovementRepository
     {
         Task<List<Movement>> GetAsync(); // later add the query object for movement
-        Task<Movement> CreateAsync(CreateMovementDTO movementDTO);
-    }
+        Task<Movement> CreateAsync(Movement movementDTO);
+		Task<List<Movement>> GetMyMovementsAsync(string userId);
+	}
 }
     

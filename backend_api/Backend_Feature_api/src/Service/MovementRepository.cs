@@ -14,9 +14,9 @@ namespace Backend_Feature_api.src.Service
         {
             _dbcontext = dbcontext;
         }
-        public async Task<Movement> CreateAsync(CreateMovementDTO movementDTO)
+        public async Task<Movement> CreateAsync(Movement movement)
         {
-            var movement = movementDTO.ToMovement();
+            //var movement = movementDTO.ToMovement();
 
             await _dbcontext.movements.AddAsync(movement);
             await _dbcontext.SaveChangesAsync();
@@ -28,5 +28,13 @@ namespace Backend_Feature_api.src.Service
         {
             return await _dbcontext.movements.ToListAsync();
         }
-    }
+
+		public async Task<List<Movement>> GetMyMovementsAsync(string userId)
+		{
+			return await _dbcontext.movements
+				.Where(m => m.AppUserID == userId)
+				.OrderByDescending(m => m.Datetime)
+				.ToListAsync();
+		}
+	}
 }

@@ -2,7 +2,8 @@
 
 import { Bell, ClosedCaption, Coins, DollarSign, Edit, Edit3, Info, LayoutDashboard, LayoutGrid, List, Package, Package2, PackagePlus, Plus, Ratio, Search, Tag, Trash, UserRoundArrowLeft, Verified, View, X, XCircle, XLineTop, XOctagon } from "lucide-react"
 import { useState, useEffect } from "react"
-
+// import { useRouter } from "next/navigation";
+// import { useAuth } from "@/context/AuthContext";
 
 export default function Movements() {
 
@@ -18,9 +19,17 @@ export default function Movements() {
     const loadGetMovements = async () => {
         try {
             const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-
+            const token = localStorage.getItem("token")
             const response = await fetch(
-                `${baseUrl}/api/Movements`)
+                `${baseUrl}/api/Movements/my_movements`,
+                {
+                    method: "GET",
+                    headers:{
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                }
+            )
             if (!response.ok) {
                 throw new Error("Error Get Movements")
             }
@@ -111,8 +120,8 @@ export default function Movements() {
     //     updateProduct()
     // }
 
-    // if (loading) return <p className="text-purple-500">product get now...</p>
-    // if (error) return <p className="text-red-600">Error:{error}</p>
+    if (loading) return <p className="text-purple-500">Movement get now...</p>
+    if (error) return <p className="text-red-600">Error:{error}</p>
 
 
     return (
@@ -159,17 +168,17 @@ export default function Movements() {
             </div>
             {/* row 3 */}
             <div className="">
-                <table className="grid m-auto w-240">
+                <table className="grid m-auto w-250">
                     <thead className="grid h-8 rounded-t-2xl text-gray-500 top-0 bg-blue-100 border-b-2 border-gray-300">
                         {/* flex gap-x-21 */}
                         {/* [8%_14%_10%_14%_12%_25%] */}
-                        <tr className="flex gap-x-21 border-b border-gray-800 w-240">
-                            <th className=" text-gray-500">#</th>
+                        <tr className="flex gap-x-21 border-b border-gray-800 w-250">
+                            <th className="pl-5 text-gray-500">#</th>
                             <th className="text-gray-500">Data & Time</th>
                             <th className="text-gray-500">Type</th>
                             <th className="text-gray-500">Product</th>
                             <th className="text-gray-500 pl-20">Quantity</th>
-                            <th className="text-gray-500 pl-30">Warehouse</th>
+                            <th className="text-gray-500 pl-15">Warehouse</th>
                             {/* <th className="text-gray-500">User</th>
                                 <th className="text-gray-500">Notes</th> */}
                         </tr>
@@ -177,27 +186,30 @@ export default function Movements() {
 
                     <tbody className="grid gap-y-1 bg-white rounded-b-xl">
                         {/* Record #1 */}
-                        <tr className="grid grid-cols-[9%_14%_6%_20%_10%_15%]  border-b border-gray-800 mt-1 gap-9">
-                            <td className="pl-7 text-black">10</td>
+                        {/* grid-cols-[9%_14%_6%_20%_10%_15%] */}
+                        {/* grid-cols-[8%_14%_6%_22%_18%_20%] gap-9 */}
+                        {/* <tr className="grid grid-cols-[11%_17%_13%_23%_20%_15%]  border-b border-gray-800 mt-1">
+                            <td className="pl-5 text-black">10</td>
                             <td className="text-black">2026-12-13 10:24</td>
                             <td className="">
                                 <div className="flex bg-green-200/60 rounded-2xl py-1 px-2 w-12 justify-center">
                                     <span className="text-green-700 font-bold text-sm">- out</span>
                                 </div>
                             </td>
-                            <td className="ml-5 text-black">fdyhfggugugugyugyig</td>
+                            <td className=" text-black">fdyhfggugugugyugyig</td>
                             <td className="text-black">ghj</td>
-                            <td className="text-black">East Warehouse</td>
-                        </tr>
+                            <td className=" text-black">East Warehouse</td>
+                        </tr> */}
                         {Movements.map((u) => (
                             // grid grid-cols-[10%_20%_14.5%_19%_13%_20%]
-                            <tr key={u.movementid} className="grid grid-cols-[8%_12%_8%_15%_12%_12%_15%_3%] border-b border-gray-800 mt-1">
-                                <td className="pl-2 text-black">{u.movementid}</td>
+                            // grid-cols-[8%_12%_8%_15%_12%_12%_15%_3%]
+                            <tr key={u.movementid} className="grid grid-cols-[11%_17%_11%_25%_20%_15%] border-b border-gray-800 mt-1">
+                                <td className="pl-5 text-black">{u.movementid}</td>
                                 {/* flex font-semibold items-center gap-x-1 text-sm text-black bg-black/10 w-5.5 h-6.5 rounded-4xl" */}
                                 <td className=" text-black">{u.datetime}</td>
 
                                 <td className="">
-                                    <div className="flex bg-green-200/60 rounded-2xl py-1 px-2 w-32 justify-center">
+                                    <div className="flex bg-green-200/60 rounded-2xl py-1 px-2 w-12 justify-center">
                                         <span className="text-green-700 font-bold text-sm">{u.type}</span>
                                     </div>
                                 </td>
@@ -206,12 +218,12 @@ export default function Movements() {
 
                                 <td className="text-black">{u.quantity}</td>
 
-                                <td className="ml-5 text-black">{u.warehouse}</td>
+                                <td className=" text-black">{u.warehouse}</td>
                             </tr>
                         ))}
 
                         {/* Record #2 */}
-                        <tr className="flex gap-x-20 border-b border-gray-800 mt-1">
+                        {/* <tr className="flex gap-x-20 border-b border-gray-800 mt-1">
                             <td className="">
                                 <div className="">
                                     <span className="text-black">2</span>
@@ -225,7 +237,7 @@ export default function Movements() {
                             <td className="text-black">lap top</td>
                             <td className="text-black">20</td>
                             <td className="ml-5 text-black">Main Warehouse</td>
-                        </tr>
+                        </tr> */}
                     </tbody>
                 </table>
             </div>

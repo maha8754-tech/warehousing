@@ -3,7 +3,7 @@ import { CheckCircle, HelpCircle, Home, X, XCircle } from "lucide-react";
 import Error from "next/error";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
+import { useAuth } from "@/context/AuthContext";
 import { useEffect , useState } from "react";
 
 
@@ -16,9 +16,10 @@ const imageLS = [
   "/warehousing/them6.jpg",
   "/warehousing/them7.jpg"
 ]
-
+ 
 export default function Login(){
     const router = useRouter()
+    const {login} = useAuth()
     const [formLs , setFormLs] = useState("login")
     const [loading, setLoading] = useState(false);
     const [error , setError] = useState("")
@@ -46,9 +47,11 @@ export default function Login(){
         })
       }
       }
+      console.log("login data:" , loginData)
       //  Login API
       const handleLogin = async(e) =>{
             e.preventDefault()
+            console.log("login started...")
             setLoading(true)
             setError("")
             setMessage("")
@@ -59,21 +62,32 @@ export default function Login(){
                   `${baseUrl}/api/Account/login`,
                   {
                     method: "POST",
-                    credentials: "include",
+                    // credentials: "include",
                     headers: {
                       "Content-Type": "application/json"
                     },
                     body: JSON.stringify(loginData)
                   }
                 )
-                const result = await response.json()
-
+                const text = await response.text()
+                const result = text? JSON.parse(text):{}
+                console.log("api response:" , response.status)
                 if (!response.ok) {
                   throw new Error(
                     result.message || "Login failed"
                   )
                 }
+                localStorage.setItem("token",result.token)
+                console.log("SAVED:", localStorage.getItem("token"))
+                await login(result.token)
                 router.replace("/Home")
+
+                const success = await login(
+                  result.token
+                )
+                if (success) {
+                  router.push("/Home")
+                }
               } catch(err){
                 setError(err.message)
               } finally {
@@ -205,7 +219,7 @@ export default function Login(){
   //     image: "",
   // });
     
-    const [imageFile, setImageFile] = useState('null');
+    // const [imageFile, setImageFile] = useState('null');
     const [imagePreview, setImagePreview] = useState('null');
   //   const [message, setMessage] = useState('');
   //   const [loading, setLoading] = useState(false);
@@ -297,11 +311,11 @@ export default function Login(){
           {/* <Link href="/" className="z-100">go to home</Link> */}
           <main className="relative z-10 min-h-screen flex items-center justify-center">
             {/* <div className="bg-red-400 w-20 h-20"> */}
-              <Link href="/">
+              {/* <Link href="/">
                 <div onMouseEnter={() => setHome(true)} onMouseLeave={() => setHome(false)} className="absolute top-12 left-98 z-100 bg-white p-2 rounded-3xl hover:cursor-pointer hover:rounded-r-none">
                   <Home className=""/>
                 </div>
-              </Link>
+              </Link> */}
               {/* {home && (
                 <div className="absolute block text-center top-12 left-107 w-35 h-10 z-100 bg-white p-2 rounded-r-3xl cursor-pointer">
                 <span className="text-md">صفحه اصلی</span>
@@ -312,20 +326,22 @@ export default function Login(){
             {/* form */}
             {formLs === "login" &&(
               <div className="flex flex-col mt-15 items-center w-full max-w-xl h-130 rounded-2xl bg-white/20 p-8 shadow-xl backdrop-blur-md">
-                
+                <div className="flex -mt-22 items-center justify-center bg-blue-300 w-30 h-30 rounded-full">
+                  <h1 className=" flex text-2xl text-center text-blue-800">Stock Pro</h1>
+                </div>
                 {/* onSubmit={handleLogin} */}
                 <form onSubmit={handleLogin} className="flex flex-1 flex-col -mt-12 justify-center gap-3">
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="Name" className="text-sm text-red-600">
-                      ایمیل
+                    <label htmlFor="Name" className="text-sm text-blue-300">
+                      User
                     </label>
                     <input 
                       type="text" 
                       name="userName"
                       required
                       autoComplete="email"
-                      placeholder="example@gmail.com"
+                      placeholder="NextMan"
                       value={loginData.userName}
                       onChange={(e) => handleChange(e , "login")}
                     //   onBlur={handleEmailBlur}
@@ -335,16 +351,16 @@ export default function Login(){
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="Password" className="text-sm text-red-600">
-                      رمز عبور
+                    <label htmlFor="Password" className="text-sm text-blue-300">
+                      password
                     </label>
                     <input 
                       type="password" 
                       name="password"
                       required
                       // autoComplete="phone"
-                      // placeholder=""
-                      value={loginData.password}
+                      placeholder="Admin1234@#"
+                      value={loginData?.password ?? ""}
                       onChange={(e) => handleChange(e , "login")}
                       // pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{12,}"
                       className="bg-black/50 w-80 h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
@@ -356,14 +372,14 @@ export default function Login(){
                       disabled={loading}
                       className="w-full h-12 rounded-2xl bg-white text-black font-medium hover:bg-white/50 hover:text-red-600 cursor-pointer transition"
                     >
-                      {loading ? 'در حال ورود...' : 'ورود کاربر'}
+                      {loading ? 'Logging in...' : 'User Login'}
                     </button>
                   {/* </Link> */}
                     <button 
-                      className="bg-amber-400 cursor-pointer hover:bg-amber-50"
+                      className="h-10 bg-blue-300 text-white cursor-pointer hover:bg-white hover:text-blue-500"
                       onClick={() => setFormLs("register")}
                     >
-                     حساب کاربری ندارید؟ 
+                     Don't have an account?  
                     </button>
                 </form>
                 {/* {message && <p className="mt-10">{message}</p>} */}
@@ -381,22 +397,22 @@ export default function Login(){
             {/* ثثثثثثثثثثبت نامممممممممممممممممممممممم */}
             {formLs === "register" &&(
               <div className="flex flex-col mt-15 items-center w-full max-w-xl h-130 rounded-2xl bg-white/20 p-8 shadow-xl backdrop-blur-sm">
-                <div className="flex -mt-22 items-center justify-center bg-purple-300 w-30 h-30 rounded-full">
-                  <h1 className=" flex text-2xl text-center">CRWEB</h1>
+                <div className="flex -mt-22 items-center justify-center bg-blue-300 w-30 h-30 rounded-full">
+                  <h1 className=" flex text-2xl text-center text-blue-800">Stock Pro</h1>
                 </div>
                 {/* onSubmit={handleSubmit} */}
                 <form onSubmit={handleRegister} className="flex flex-col w-143 items-center-safe mt-15 justify-center gap-3">
                   <div className="grid grid-cols-2 gap-2 w-full">
                     <div className="flex flex-col gap-2">
                       <label htmlFor="Name" className="text-sm text-red-600">
-                        نام و نام خانوادگی
+                          UserName 
                       </label>
                       <input 
                         type="text" 
                         name="userName"
                         required
                         autoComplete="name"
-                        placeholder="علی مرتضوی"
+                        placeholder="AliMortazavi"
                         value={registerData.userName}
                         onChange={(e) => handleChange(e , "register")}
                         // pattern="09[0-9]{9}"
@@ -406,7 +422,7 @@ export default function Login(){
 
                     <div className="flex flex-col gap-2">
                       <label htmlFor="Email" className="text-sm text-red-600">
-                        ایمیل
+                        Email
                       </label>
                       <input 
                         type="email" 
@@ -423,7 +439,7 @@ export default function Login(){
 
                     <div className="flex flex-col gap-2">
                       <label htmlFor="Password" className="text-sm text-red-600">
-                        رمز عبور
+                         password
                       </label>
                       <input 
                         type="password" 
@@ -431,7 +447,7 @@ export default function Login(){
                         required
                         // autoComplete="phone"
                         // placeholder=""
-                        value={registerData.passwordHash}
+                        value={registerData.password}
                         onChange={(e) => handleChange(e , "register")}
                         pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&$]).{8,}"
                         className="bg-black/50 w-full h-12 rounded-2xl text-amber-50 outline-none border border-white/10 focus:border-white/40"
@@ -440,7 +456,7 @@ export default function Login(){
 
                     <div className="flex flex-col gap-2">
                       <label htmlFor="phone" className="text-sm text-red-600">
-                        موبایل
+                        Mobile
                       </label>
                       <input 
                         type="tel"
@@ -458,7 +474,7 @@ export default function Login(){
                     
                     <div className="flex flex-col gap-2">
                       <label htmlFor="image" className="text-sm text-red-600">
-                        پروفایل
+                        Img-Profile
                       </label>
                       <input 
                         type="file"
@@ -474,15 +490,15 @@ export default function Login(){
                       />
                     </div>
 
-                    {/* {imagePreview && (
+                    {imagePreview && (
                       <div>
                         <img 
                           src={imagePreview} 
-                          alt="پیش نمایش" 
+                          alt="Preview" 
                           className="w-25 h-25 object-cover rounded-lg"
                         />
                       </div>
-                    )} */}
+                    )}
 
                   </div>
                   {/* <Link href="/"> */}
@@ -492,14 +508,14 @@ export default function Login(){
                       disabled={loading}
                       className="w-full h-12 rounded-2xl bg-white text-black font-medium hover:bg-white/50 hover:text-red-600 cursor-pointer transition"
                     >
-                      {loading ? 'در حال ارسال به سرور...' : 'ثبت نام کاربر'}
+                      {loading ? 'در حال ارسال به سرور...' : 'Sing in user'}
                     </button>
                   {/* </Link> */}
                     <button 
                       className="bg-amber-400 cursor-pointer hover:bg-amber-50"
                       onClick={() => setFormLs("login")}
                     >
-                     ورود به حساب کاربری
+                      have a Account Login.
                     </button>
                   </div>
                 </form>
